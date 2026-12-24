@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.4.1] - 2026-12-23
+
+### Fixed
+- Simulator justification no longer requires typing from scratch: tap-to-build chips (mode-appropriate sentence starters plus the item's key points) insert text into the justification box — tap again to remove, edit freely. Tapped key points are pre-ticked in the reveal self-check and count toward justification coverage. Keyboard accessible (`aria-pressed` buttons), works in all five modes.
+- Visible dark/light mode toggle on every page (landing, glossary, test-set browser, quiz, simulator, error tagging, all browser tools): respects the system preference by default, persists the user's choice in `localStorage`, applies before first paint to avoid flashing. Stylesheet refactored to `[data-theme]` overrides alongside the media-query default; contrast verified AA in both themes.
+
 ## [0.4.0] - 2026-12-23
 
 ### Added

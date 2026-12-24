@@ -105,3 +105,28 @@ test('error tagging scores exact, partial and wrong tag sets', () => {
   assert.strictEqual(s.meanScore, 0.5);
   assert.strictEqual(s.exactRate, 0.5);
 });
+
+test('tap-to-build: starters exist for every mode', () => {
+  for (const m of core.MODES) assert.ok(core.sentenceStartersFor(m).length >= 3, m);
+  assert.deepStrictEqual(core.sentenceStartersFor('nope'), []);
+});
+
+test('tap-to-build: append/remove sentence round trip, no duplicates', () => {
+  let t = core.appendSentence('', 'Response A answers directly.');
+  assert.strictEqual(t, 'Response A answers directly.');
+  t = core.appendSentence(t, 'B does not.');
+  assert.strictEqual(t, 'Response A answers directly. B does not.');
+  assert.strictEqual(core.appendSentence(t, 'B does not.'), t);
+  assert.strictEqual(core.removeSentence(t, 'B does not.'), 'Response A answers directly.');
+  assert.strictEqual(core.keyPointSentence('Counts four benefits'), 'Counts four benefits.');
+  assert.strictEqual(core.keyPointSentence('Already punctuated.'), 'Already punctuated.');
+});
+
+test('tap-to-build: coverage from pre-selected key points', () => {
+  const cov = core.justificationCoverage(['a', 'b', 'c'], [0, 2, 2, 9, -1]);
+  assert.deepStrictEqual(cov, { checked: 2, total: 3, rate: 2 / 3 });
+  assert.deepStrictEqual(core.justificationCoverage([], [0]), { checked: 0, total: 0, rate: 0 });
+  const s = core.summarize([{ item: { category: 'x' }, score: 1, correct: true,
+    keyPointsChecked: cov.checked, keyPointsTotal: cov.total }]);
+  assert.strictEqual(Math.round(s.justificationRate * 100), 67);
+});

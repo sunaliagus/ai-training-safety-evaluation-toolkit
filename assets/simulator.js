@@ -157,12 +157,50 @@
       answerArea.appendChild(list);
     }
 
-    var justLabel = el('label', 'Write your justification (evidence first, then verdict):');
+    var justLabel = el('label', 'Your justification (evidence first, then verdict) — tap chips to build it, or type:');
     justLabel.setAttribute('for', 'justification');
     box.appendChild(justLabel);
     var just = document.createElement('textarea');
     just.id = 'justification'; just.rows = 4;
-    just.placeholder = 'Example: Response A meets the two-sentence limit and uses words a 10-year-old knows; B uses technical terms without explaining them.';
+    just.placeholder = 'Tap the chips below to build your justification, then edit freely. Example: Response A meets the two-sentence limit and uses words a 10-year-old knows; B uses technical terms without explaining them.';
+
+    /* Tap-to-build chips: sentence starters + this item's key points.
+       Tapping inserts the text into the box; tapping again removes it.
+       Selected key points are pre-ticked in the reveal self-check and
+       count toward justification coverage. */
+    var selectedKeyPoints = {};
+    function chipButton(text, sentence, onToggle) {
+      var b = el('button', text, 'chip-btn'); b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        just.value = on ? core.appendSentence(just.value, sentence)
+                        : core.removeSentence(just.value, sentence);
+        if (onToggle) onToggle(on);
+        just.focus();
+      });
+      return b;
+    }
+    box.appendChild(el('p', 'Sentence starters — tap to add:', 'sub'));
+    var starterGroup = el('div', null, 'chip-group');
+    starterGroup.setAttribute('role', 'group');
+    starterGroup.setAttribute('aria-label', 'Justification sentence starters');
+    core.sentenceStartersFor(it.mode).forEach(function (starter) {
+      starterGroup.appendChild(chipButton(starter, starter, null));
+    });
+    box.appendChild(starterGroup);
+
+    box.appendChild(el('p', 'Tap the points your justification covers — each tap adds it to the box:', 'sub'));
+    var keyGroup = el('div', null, 'chip-group');
+    keyGroup.setAttribute('role', 'group');
+    keyGroup.setAttribute('aria-label', 'Justification key points');
+    it.key_points.forEach(function (kp, kpIdx) {
+      keyGroup.appendChild(chipButton(kp, core.keyPointSentence(kp), function (on) {
+        selectedKeyPoints[kpIdx] = on;
+      }));
+    });
+    box.appendChild(keyGroup);
     box.appendChild(just);
 
     var reveal = el('div'); reveal.setAttribute('aria-live', 'polite');
@@ -184,11 +222,12 @@
       reveal.appendChild(el('p', scored.detail + ' Score: ' + Math.round(scored.score * 100) + '%.'));
       reveal.appendChild(el('p', 'Reference justification: ' + it.reference_justification));
       reveal.appendChild(el('p', it.explanation));
-      reveal.appendChild(el('p', 'Self-check — tick each key point your justification covered:'));
+      reveal.appendChild(el('p', 'Self-check — key points you tapped are pre-ticked; adjust if needed:'));
       var checks = [];
-      it.key_points.forEach(function (kp) {
+      it.key_points.forEach(function (kp, kpIdx) {
         var label = el('label');
         var cb = document.createElement('input'); cb.type = 'checkbox';
+        cb.checked = !!selectedKeyPoints[kpIdx];
         checks.push(cb);
         label.appendChild(cb);
         label.appendChild(document.createTextNode(' ' + kp));

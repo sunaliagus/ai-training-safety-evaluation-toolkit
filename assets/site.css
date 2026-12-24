@@ -1,16 +1,25 @@
 /* Shared styles for the toolkit site and browser tools.
-   Light + dark (prefers-color-scheme), visible focus, reduced motion. */
+   Light + dark: system preference by default, [data-theme] toggle overrides.
+   Visible focus, reduced motion. */
 :root{
   --ink:#1c2430; --muted:#4d5869; --accent:#17564e; --accent2:#9c4718;
   --bg:#fdfaf5; --card:#ffffff; --line:#ddd2bd; --bad:#9c1f27; --ok:#17564e;
-  --chip:#f1ead9; --focus:#17564e;
+  --chip:#f1ead9; --focus:#17564e; --on-accent:#ffffff;
+  color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
-  :root{
+  :root:not([data-theme="light"]){
     --ink:#eef1f6; --muted:#b9c2d0; --accent:#7fd1c0; --accent2:#f0b285;
     --bg:#141a22; --card:#1d2531; --line:#3a4657; --bad:#ff9aa2; --ok:#7fd1c0;
-    --chip:#27303e; --focus:#7fd1c0;
+    --chip:#27303e; --focus:#7fd1c0; --on-accent:#0d1512;
+    color-scheme:dark;
   }
+}
+:root[data-theme="dark"]{
+  --ink:#eef1f6; --muted:#b9c2d0; --accent:#7fd1c0; --accent2:#f0b285;
+  --bg:#141a22; --card:#1d2531; --line:#3a4657; --bad:#ff9aa2; --ok:#7fd1c0;
+  --chip:#27303e; --focus:#7fd1c0; --on-accent:#0d1512;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
@@ -27,8 +36,7 @@ h1.page{font-size:1.9rem;text-align:left}
 .sub{color:var(--muted)}
 header.site .sub{font-size:1.13rem;max-width:680px;margin:0 auto}
 .cta{display:inline-block;margin:24px 8px 0;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none}
-.cta.primary{background:var(--accent);color:#fff}
-@media (prefers-color-scheme: dark){.cta.primary{color:#0d1512}}
+.cta.primary{background:var(--accent);color:var(--on-accent)}
 .cta.ghost{border:2px solid var(--accent);color:var(--accent);background:transparent}
 section{padding:30px 0}
 h2{font-size:1.55rem;margin:0 0 .5em}
@@ -42,13 +50,11 @@ footer.site{padding:36px 0 56px;text-align:center;color:var(--muted)}
 button,select,input,textarea{font:inherit;color:var(--ink)}
 button{cursor:pointer}
 .btn{padding:10px 20px;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700}
-.btn.primary{background:var(--accent);color:#fff}
-@media (prefers-color-scheme: dark){.btn.primary{color:#0d1512}}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:600;margin-right:6px}
 .filter-btn{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
-.filter-btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-@media (prefers-color-scheme: dark){.filter-btn[aria-pressed="true"]{color:#0d1512}}
+.filter-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 select,input[type="number"]{padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
@@ -58,3 +64,13 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 @media (max-width:560px){h1{font-size:1.85rem}}
+
+/* Theme toggle + justification chips */
+nav[aria-label="Breadcrumb"]{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;margin-left:auto;padding:7px 14px;border-radius:999px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;font-size:.9rem}
+.theme-toggle svg{width:16px;height:16px;flex:none}
+header.site .theme-toggle{position:absolute;top:18px;right:20px}
+header.site{position:relative}
+.chip-btn{padding:8px 14px;border-radius:999px;border:1.5px solid var(--accent);background:var(--chip);color:var(--ink);font-weight:600;font-size:.92rem;text-align:left}
+.chip-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.chip-group{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}

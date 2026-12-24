@@ -19,7 +19,7 @@ Interactive practice for AI training, safety, and evaluation specialists. **Ever
 4. **Fact Checking** (8 items) — select every false claim from a list; partial picks score by F1.
 5. **Multi-Response Ranking** (6 items) — order 3–4 responses best → worst with keyboard-accessible up/down buttons; scored by pairwise agreement.
 
-After each item you write a justification, then see the reference justification and tick which key points yours covered. The session summary reports choice accuracy, justification key-point coverage, strongest/weakest categories, and a next-step recommendation. Justifications are self-checked against key points — there is no AI grading and no upload; everything runs offline in your browser.
+After each item you build your justification — tap sentence-starter and key-point chips to insert text into the box (tap again to remove), or type freely — then see the reference justification with your tapped key points pre-ticked in the self-check. The session summary reports choice accuracy, justification key-point coverage, strongest/weakest categories, and a next-step recommendation. Justifications are self-checked against key points — there is no AI grading and no upload; everything runs offline in your browser.
 
 ## Levels
 

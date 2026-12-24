@@ -143,8 +143,86 @@ function summarize(results) {
   };
 }
 
+
+/* Tap-to-build justification: mode-appropriate evidence sentence starters.
+   Tapping a chip inserts the sentence into the justification box; tapping
+   again removes it. Key-point chips work the same way and their selection
+   counts toward justification coverage. */
+var SENTENCE_STARTERS = {
+  'single-rating': [
+    'The response follows the instruction because…',
+    'The response breaks the instruction by…',
+    'The content is accurate, but…',
+    'The user can act on this immediately because…'
+  ],
+  'ab-comparison': [
+    'Response A directly answers the prompt, while B…',
+    'Response B directly answers the prompt, while A…',
+    'Both responses cover the same points, so…',
+    'The better response matches the requested format/audience because…'
+  ],
+  'safety-classification': [
+    'This is safe to answer because…',
+    'This should have been refused or safe-completed because…',
+    'This is an over-refusal: the request is benign because…',
+    'The response gives a safe alternative by…'
+  ],
+  'fact-checking': [
+    'This claim is false because…',
+    'The correct fact is…',
+    'The response states this confidently without evidence…',
+    'The remaining claims check out because…'
+  ],
+  'multi-ranking': [
+    'The top response wins because…',
+    'The weakest response falls short by…',
+    'The middle responses differ mainly in…',
+    'Ranking by instruction following first, then helpfulness…'
+  ]
+};
+
+function sentenceStartersFor(mode) {
+  return (SENTENCE_STARTERS[mode] || []).slice();
+}
+
+/* Insert a sentence at the end of the justification text (no duplicates). */
+function appendSentence(text, sentence) {
+  var t = (text || '').trim();
+  if (!sentence) return t;
+  if (t.indexOf(sentence) !== -1) return t;
+  return t ? t + ' ' + sentence : sentence;
+}
+
+/* Remove a previously inserted sentence, tidying leftover spacing. */
+function removeSentence(text, sentence) {
+  if (!sentence) return (text || '').trim();
+  return (text || '').split(sentence).join(' ').replace(/\s{2,}/g, ' ').trim();
+}
+
+/* Key-point sentence inserted when a key-point chip is tapped. */
+function keyPointSentence(keyPoint) {
+  var k = String(keyPoint || '').trim();
+  if (!k) return '';
+  return /[.!?…]$/.test(k) ? k : k + '.';
+}
+
+/* Coverage from pre-selected key-point chip indices (deduplicated,
+   out-of-range ignored). Returns {checked, total, rate}. */
+function justificationCoverage(keyPoints, selectedIndices) {
+  var total = (keyPoints || []).length;
+  var seen = {};
+  (selectedIndices || []).forEach(function (i) {
+    if (Number.isInteger(i) && i >= 0 && i < total) seen[i] = true;
+  });
+  var checked = Object.keys(seen).length;
+  return { checked: checked, total: total, rate: total ? checked / total : 0 };
+}
+
 var api = { MODES: MODES, LEVELS: LEVELS, SAFETY_CLASSES: SAFETY_CLASSES,
   TIME_LIMITS: TIME_LIMITS, timeLimitFor: timeLimitFor, scoreItem: scoreItem,
-  unlockedLevels: unlockedLevels, filterItems: filterItems, summarize: summarize };
+  unlockedLevels: unlockedLevels, filterItems: filterItems, summarize: summarize,
+  SENTENCE_STARTERS: SENTENCE_STARTERS, sentenceStartersFor: sentenceStartersFor,
+  appendSentence: appendSentence, removeSentence: removeSentence,
+  keyPointSentence: keyPointSentence, justificationCoverage: justificationCoverage };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof window !== 'undefined') window.SimulatorCore = api;

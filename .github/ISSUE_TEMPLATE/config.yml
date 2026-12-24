@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security / safety-content concern
+    url: https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/security
+    about: Report vulnerabilities or non-publication-safe content privately.

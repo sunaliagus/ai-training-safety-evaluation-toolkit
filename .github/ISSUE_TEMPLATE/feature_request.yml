@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a new rubric, test set, language pack, or tool improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like added?
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: How does it help AI training / safety / evaluation specialists?
+    validations:
+      required: true
+  - type: checkboxes
+    id: originality
+    attributes:
+      label: Originality confirmation
+      options:
+        - label: This proposal contains no material from any employer, client, or AI training platform.
+          required: true

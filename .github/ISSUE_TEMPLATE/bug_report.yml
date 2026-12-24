@@ -1,0 +1,21 @@
+name: Bug report
+description: Report an error in a rubric, dataset, guideline, or the calculator
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: File and line/item id if applicable. Never paste confidential project material.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should it say/do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context

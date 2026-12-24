@@ -22,5 +22,17 @@ jobs:
         run: node scripts/validate.mjs
       - name: Run agreement calculator tests
         run: node --test tools/agreement-calculator/agreement.test.js
+      - name: Run rubric scorer tests
+        run: node --test tools/rubric-scorer/rubric-scorer.test.js
+      - name: Run rubric quality checker tests
+        run: node --test tools/rubric-quality-checker/checker.test.js
+      - name: Run dataset tools tests
+        run: node --test tools/dataset-tools/dataset-tools.test.mjs
       - name: Smoke-test calculator CLI
         run: node tools/agreement-calculator/cli.js tools/agreement-calculator/sample-rater-a.csv tools/agreement-calculator/sample-rater-b.csv tools/agreement-calculator/sample-rater-c.json
+      - name: Smoke-test dataset tools CLI
+        run: |
+          node tools/dataset-tools/dataset-tools.mjs convert tools/dataset-tools/sample.csv /tmp/sample.jsonl
+          node tools/dataset-tools/dataset-tools.mjs validate /tmp/sample.jsonl --required id,category,difficulty,prompt,expected_behavior,notes
+          node tools/dataset-tools/dataset-tools.mjs convert /tmp/sample.jsonl /tmp/sample-back.csv
+          node tools/dataset-tools/dataset-tools.mjs stats domain-packs/sales-and-marketing/test-set.jsonl

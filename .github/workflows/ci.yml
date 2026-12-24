@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Validate JSONL datasets
+        run: node scripts/validate.mjs
+      - name: Run agreement calculator tests
+        run: node --test tools/agreement-calculator/agreement.test.js
+      - name: Smoke-test calculator CLI
+        run: node tools/agreement-calculator/cli.js tools/agreement-calculator/sample-rater-a.csv tools/agreement-calculator/sample-rater-b.csv tools/agreement-calculator/sample-rater-c.json

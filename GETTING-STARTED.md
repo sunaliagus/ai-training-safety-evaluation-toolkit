@@ -18,7 +18,7 @@ Most specialists do a mix of all three over a career. The shared core skill is *
 
 ## Your learning path through this toolkit
 
-Follow these six steps in order. Times are honest estimates for a first pass.
+Follow these seven steps in order. Times are honest estimates for a first pass.
 
 ### Step 1 — Learn the words (30–45 minutes)
 Read the [glossary](glossary.md) — or use the [interactive glossary](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/glossary.html) with search and category filters. You do not need to memorise all 45 terms; skim them so words like *rubric*, *calibration*, *hallucination*, and *gold set* stop being mysterious. Come back whenever a term confuses you.
@@ -34,13 +34,16 @@ Read [Scored Examples](examples/scored-examples.md) to see complete evaluations 
 ### Step 4 — Practise calibration (45–60 minutes)
 Score the 20 items in [calibration/exercises.md](calibration/exercises.md) *before* opening the [answer key](calibration/answer-key.md) — or take the [Calibration Quiz](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html), which reveals each reference score and explanation after you answer and summarises your alignment at the end. Write a one-line justification for each score. Then compare: where did you differ, and why? Read [Calibration Before a Project](guidelines/calibration-before-a-project.md) for how professionals use this process. Do not worry about a perfect match — understanding your disagreements is the training.
 
-### Step 5 — Measure your agreement (15 minutes)
+### Step 5 — Practise in the simulator (30–45 minutes)
+Open the [AI Evaluation Practice Simulator](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/simulator.html): 40 synthetic practice items across single rating, A/B comparison, safety classification, fact checking, and multi-response ranking. Write a justification for each item, then compare it with the reference and tick the key points you covered. Start at Beginner level; Intermediate and Advanced unlock as your alignment grows (or use Unlock all — score never gates learning). Timed mode is optional and off by default. Companion drills: [Error Tagging Practice](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/error-tagging.html) for naming failure patterns, and the [Justification Builder](tools/justification-builder/index.html) for structuring your words. Overview: [practice/README.md](practice/README.md).
+
+### Step 6 — Measure your agreement (15 minutes)
 Open the [Agreement Calculator](tools/agreement-calculator/index.html) in your browser (it works offline; nothing is uploaded). Enter your 20 calibration scores as Rater A and the answer-key scores as Rater B. You will get percent agreement and Cohen's kappa — the same statistics QA teams use. The [calculator README](tools/agreement-calculator/README.md) explains how to interpret them.
 
-### Step 6 — Keep the cheat sheets nearby (10 minutes)
+### Step 7 — Keep the cheat sheets nearby (10 minutes)
 Read the three [cheat sheets](cheat-sheets/README.md): the [pre-submit checklist](cheat-sheets/pre-submit-checklist.md), the [refuse-or-answer decision tree](cheat-sheets/refuse-or-answer-decision-tree.md), and the [score-scale quick reference](cheat-sheets/score-scale-quick-reference.md). These are designed to stay open while you work.
 
-**Total first pass: about 2.5–3 hours.** After that, explore in any order: the [failure taxonomy](failure-taxonomy/README.md), the [Test-Set Browser](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/test-sets.html) (all 155 prompts, filterable), [test sets](test-sets/README.md), [guidelines](guidelines/README.md), [language packs](language-packs/english/README.md), and the [Sales & Marketing domain pack](domain-packs/sales-and-marketing/README.md).
+**Total first pass: about 3–3.5 hours.** After that, explore in any order: the [failure taxonomy](failure-taxonomy/README.md), the [Test-Set Browser](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/test-sets.html) (all 155 prompts, filterable), [test sets](test-sets/README.md), [guidelines](guidelines/README.md), [language packs](language-packs/english/README.md), and the [Sales & Marketing domain pack](domain-packs/sales-and-marketing/README.md).
 
 ## Your first hour
 
@@ -54,7 +57,7 @@ That is enough to know whether this work suits you.
 
 - **Day 1–2:** Steps 1–3 above. Start a notebook of terms and examples that surprised you.
 - **Day 3:** Step 4 — full calibration practice. Re-score the items you got "wrong" a day later and see if your judgment is stable.
-- **Day 4:** Step 5 — measure your agreement; read [Staying Consistent](guidelines/staying-consistent.md) and [Handling Ambiguous Cases](guidelines/handling-ambiguous-cases.md).
+- **Day 4:** Steps 5–6 — simulator practice, then measure your agreement; read [Staying Consistent](guidelines/staying-consistent.md) and [Handling Ambiguous Cases](guidelines/handling-ambiguous-cases.md).
 - **Day 5:** Read [Ethics & Confidentiality](guidelines/ethics-and-confidentiality.md) and [Rater Wellbeing](guidelines/rater-wellbeing.md). These are not optional extras; they are part of the profession.
 - **Day 6:** Try the other tools: score a response with the [Interactive Rubric Scorer](tools/rubric-scorer/index.html) and paste a rubric into the [Rubric Quality Checker](tools/rubric-quality-checker/index.html).
 - **Day 7:** Read the [career skill map](career/skill-map.md) and [reading project descriptions](career/reading-project-descriptions.md) so you can recognise suitable opportunities and red flags.

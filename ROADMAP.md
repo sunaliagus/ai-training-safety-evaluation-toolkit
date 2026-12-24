@@ -1,6 +1,9 @@
 # Roadmap
 
-## v0.3.0 (current)
+## v0.4.0 (current)
+AI Evaluation Practice Lab: Practice Simulator (40 synthetic items, five modes — single rating, A/B comparison, safety classification, fact checking, multi-response ranking — justification key-point self-checks, Beginner/Intermediate/Advanced levels with unlock-all, optional timed mode), Error Tagging Practice (12 items), and the Justification Builder tool.
+
+## v0.3.0
 Interactive glossary (search + category filters, single-source JSON), Test-Set Browser for all 155 prompts, interactive Calibration Quiz with alignment summary, SEO/social preview + sitemap, accessibility & dark mode across all pages, domain-pack contribution guide + template, configurable scorer cap/partial credit with schema validation, and semantic-similarity + contradiction checks in the Rubric Quality Checker.
 
 ## v0.2.0
@@ -12,6 +15,7 @@ Core rubrics, synthetic test sets, agreement calculator, guidelines, templates, 
 ## Planned
 - **More domain packs** — biology & life science, customer service, education, e-commerce, following the Sales & Marketing pack format.
 - **More language packs** — community-contributed packs following the English/Indonesian structure.
+- **More practice items & modes** — coding-evaluation mode, larger simulator banks per mode.
 - **Larger calibration sets** — additional practice items per dimension with reference scores.
 - **Weighted kappa** in the calculator for ordinal scales, plus CSV export of disagreement lists.
 - **Multimodal test sets** — synthetic image/audio/video evaluation items with media descriptions.

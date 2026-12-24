@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justification Builder — AI Training, Safety & Evaluation Toolkit</title>
+<meta name="description" content="Build a structured evaluation justification: pick criteria, add evidence from the response, choose a verdict, and get an editable markdown or plain-text draft with weak-justification warnings. Offline, no uploads.">
+<meta property="og:title" content="Justification Builder — AI Training, Safety & Evaluation Toolkit">
+<meta property="og:description" content="Pick criteria, add evidence, choose a verdict — get a structured, editable justification draft with quality warnings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/justification-builder/index.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Justification Builder — AI Training, Safety & Evaluation Toolkit">
+<meta name="twitter:description" content="Pick criteria, add evidence, choose a verdict — get a structured, editable justification draft with quality warnings.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/justification-builder/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  .crit-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .crit-row:last-child{border-bottom:none}
+  .crit-row .grow{flex:1 1 280px}
+  textarea{min-height:64px}
+  #draft{min-height:190px;font-family:ui-monospace,monospace;font-size:.92rem}
+  select{width:auto}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap narrow">
+<nav aria-label="Breadcrumb"><p><a href="../../index.html">← Toolkit home</a></p></nav>
+<main id="main">
+
+<h1 class="page">Justification Builder</h1>
+<p class="sub">Strong justifications follow a pattern: <strong>criterion → evidence → verdict</strong>. Tick the criteria you judged, quote or point to the evidence in the response, choose a verdict, and get a structured draft you can edit. Warnings flag the classic weaknesses — no evidence, vague words, verdict/criteria mismatch. Everything runs in your browser; nothing is uploaded. Pair it with the <a href="../../simulator.html">Practice Simulator</a>.</p>
+
+<div class="card">
+  <div class="actions">
+    <label>Verdict
+      <select id="verdict"></select>
+    </label>
+  </div>
+  <label for="summary"><strong>One-line summary (optional)</strong></label>
+  <textarea id="summary" rows="2" placeholder="Example: One decisive factual error outweighs otherwise clear writing."></textarea>
+  <h2>Criteria &amp; evidence</h2>
+  <div id="criteria"></div>
+</div>
+
+<div class="card">
+  <h2>Your draft</h2>
+  <p class="warn" id="warnings" role="alert"></p>
+  <label for="draft"><strong>Editable draft</strong> <span class="sub" id="wordcount"></span></label>
+  <textarea id="draft"></textarea>
+  <div class="actions">
+    <button type="button" class="btn primary" id="copy-md">Copy markdown</button>
+    <button type="button" class="btn" id="copy-plain">Copy plain text</button>
+    <span class="sub" id="copied" aria-live="polite"></span>
+  </div>
+  <p class="sub">Editing the draft directly is fine — warnings re-check your edited text. Guidance: <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/guidelines/writing-strong-justifications.md">writing strong justifications</a>.</p>
+</div>
+
+</main>
+<footer class="site">
+<p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Original, synthetic material for education.</p>
+</footer>
+</div>
+<script src="builder.js"></script>
+<script>
+(function(){
+  var B=window.JustificationBuilder;
+  var verdictSel=document.getElementById('verdict');
+  B.VERDICTS.forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v;verdictSel.appendChild(o);});
+  verdictSel.value='Pass';
+  var box=document.getElementById('criteria');
+  var rows={};
+  B.CRITERIA.forEach(function(c){
+    var row=document.createElement('div'); row.className='crit-row';
+    var left=document.createElement('div'); left.className='grow';
+    var lab=document.createElement('label');
+    var cb=document.createElement('input'); cb.type='checkbox'; cb.id='use-'+c.id;
+    lab.appendChild(cb); lab.appendChild(document.createTextNode(' '+c.label));
+    left.appendChild(lab);
+    var ev=document.createElement('textarea');
+    ev.id='evidence-'+c.id; ev.rows=2; ev.disabled=true;
+    ev.placeholder='Evidence: quote or observation from the response…';
+    ev.setAttribute('aria-label','Evidence for '+c.label);
+    left.appendChild(ev);
+    var sel=document.createElement('select');
+    sel.id='judgement-'+c.id; sel.disabled=true;
+    sel.setAttribute('aria-label','Judgement for '+c.label);
+    [['met','Met'],['partial','Partially met'],['not-met','Not met']].forEach(function(pair){
+      var o=document.createElement('option');o.value=pair[0];o.textContent=pair[1];sel.appendChild(o);
+    });
+    cb.addEventListener('change',function(){ev.disabled=!cb.checked;sel.disabled=!cb.checked;update();});
+    ev.addEventListener('input',update); sel.addEventListener('change',update);
+    row.appendChild(left); row.appendChild(sel);
+    box.appendChild(row);
+    rows[c.id]={cb:cb,ev:ev,sel:sel};
+  });
+  var summary=document.getElementById('summary');
+  var draft=document.getElementById('draft');
+  var warnings=document.getElementById('warnings');
+  var wordcount=document.getElementById('wordcount');
+  var edited=false;
+  draft.addEventListener('input',function(){edited=true;showWarnings();});
+  summary.addEventListener('input',update);
+  verdictSel.addEventListener('change',update);
+  function entries(){
+    return B.CRITERIA.filter(function(c){return rows[c.id].cb.checked;}).map(function(c){
+      return {criterionId:c.id,judgement:rows[c.id].sel.value,evidence:rows[c.id].ev.value};
+    });
+  }
+  function showWarnings(){
+    var w=B.checkJustification(entries(),draft.value);
+    warnings.textContent=w.length?w.join(' '):'';
+    wordcount.textContent='('+B.wordCount(draft.value)+' words)';
+  }
+  function update(){
+    if(!edited){
+      draft.value=B.buildJustification(entries(),{verdict:verdictSel.value,summary:summary.value}).markdown;
+    }
+    showWarnings();
+  }
+  function copy(text){
+    var done=function(){document.getElementById('copied').textContent='Copied.';};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){draft.select();document.execCommand('copy');done();});
+    }else{draft.select();document.execCommand('copy');done();}
+  }
+  document.getElementById('copy-md').addEventListener('click',function(){copy(draft.value);});
+  document.getElementById('copy-plain').addEventListener('click',function(){copy(draft.value.replace(/\*\*/g,''));});
+  update();
+})();
+</script>
+</body>
+</html>

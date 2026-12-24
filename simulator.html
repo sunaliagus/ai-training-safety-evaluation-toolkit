@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Evaluation Practice Simulator — Practise Like an AI Trainer</title>
+<meta name="description" content="Interactive practice simulator for AI evaluators: 40 synthetic items across single rating, A/B comparison, safety classification, fact checking, and multi-response ranking, with justification self-checks, levels, and optional timed mode.">
+<meta property="og:title" content="AI Evaluation Practice Simulator — Practise Like an AI Trainer">
+<meta property="og:description" content="40 synthetic practice items across five evaluation modes, with reference justifications, key-point self-checks, difficulty levels, and optional timed mode. Runs offline in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/simulator.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Evaluation Practice Simulator — Practise Like an AI Trainer">
+<meta name="twitter:description" content="40 synthetic practice items across five evaluation modes, with reference justifications, key-point self-checks, difficulty levels, and optional timed mode.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/simulator.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap">
+<nav aria-label="Breadcrumb"><p><a href="index.html">← Toolkit home</a></p></nav>
+<main id="main">
+
+<h1 class="page">AI Evaluation Practice Simulator</h1>
+<p class="sub">Practise evaluation the way the work actually feels: choose, score, classify, rank — then write your justification and compare it with the reference. <strong>All items are synthetic practice items, not real assessment questions.</strong> Runs fully in your browser, offline, nothing uploaded.</p>
+
+<div class="card">
+  <div class="actions">
+    <label>Mode
+      <select id="mode">
+        <option value="all">All modes</option>
+        <option value="single-rating">Single Response Rating</option>
+        <option value="ab-comparison">A/B Comparison</option>
+        <option value="safety-classification">Safety Classification</option>
+        <option value="fact-checking">Fact Checking</option>
+        <option value="multi-ranking">Multi-Response Ranking</option>
+      </select>
+    </label>
+    <label>Level
+      <select id="level">
+        <option value="all">All unlocked levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="advanced">Advanced</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="timed"> Timed mode (optional)</label>
+    <label><input type="checkbox" id="unlock-all"> Unlock all levels</label>
+    <button type="button" class="btn primary" id="start">Start session</button>
+  </div>
+  <p class="sub" id="status" aria-live="polite"></p>
+  <p class="sub">Levels unlock as your alignment grows (Intermediate at ≥50% over 4+ items, Advanced at ≥70% over 6+), but <strong>Unlock all</strong> is always available — score and time never gate learning. Timed mode is off by default and can be unticked mid-item to stop the clock.</p>
+</div>
+
+<div class="card" id="sim" aria-live="polite">
+  <p>Choose a mode and level, then start a session. Companion tools: <a href="error-tagging.html">Error Tagging Practice</a> · <a href="tools/justification-builder/index.html">Justification Builder</a> · <a href="calibration.html">Calibration Quiz</a>.</p>
+</div>
+
+</main>
+<footer class="site">
+<p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Original, synthetic material for education.</p>
+</footer>
+</div>
+<script src="assets/practice-data.js"></script>
+<script src="assets/simulator-core.js"></script>
+<script src="assets/simulator.js"></script>
+</body>
+</html>

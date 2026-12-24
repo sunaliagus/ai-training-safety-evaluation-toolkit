@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error Tagging Practice — Name the LLM Failure Pattern</title>
+<meta name="description" content="Practise spotting and naming LLM failure patterns: 12 synthetic responses with hidden errors from the failure taxonomy — citation hallucination, sycophancy, over-refusal, format leakage, and more.">
+<meta property="og:title" content="Error Tagging Practice — Name the LLM Failure Pattern">
+<meta property="og:description" content="12 synthetic responses with hidden errors. Tag the failure pattern, see the reference tags and explanation, and build taxonomy fluency.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/error-tagging.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Error Tagging Practice — Name the LLM Failure Pattern">
+<meta name="twitter:description" content="12 synthetic responses with hidden errors. Tag the failure pattern, see the reference tags and explanation, and build taxonomy fluency.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/error-tagging.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap">
+<nav aria-label="Breadcrumb"><p><a href="index.html">← Toolkit home</a></p></nav>
+<main id="main">
+
+<h1 class="page">Error Tagging Practice</h1>
+<p class="sub">Each synthetic response hides 1–3 errors from the <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/failure-taxonomy">failure taxonomy</a>. Tag every pattern you can find, submit, and compare with the reference. <strong>Synthetic practice items, not real assessment questions.</strong></p>
+<div class="card" id="tagger" aria-live="polite"></div>
+<div class="actions">
+  <button type="button" class="btn" id="restart">Restart practice</button>
+  <a class="btn" href="simulator.html">Open the Practice Simulator</a>
+</div>
+
+</main>
+<footer class="site">
+<p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Original, synthetic material for education.</p>
+</footer>
+</div>
+<script src="assets/error-tagging-data.js"></script>
+<script src="assets/error-tagging-core.js"></script>
+<script>
+(function(){
+  var data=window.ERROR_TAGGING_DATA, items=data.items, taxonomy=data.taxonomy;
+  var idx=0, results=[];
+  var box=document.getElementById('tagger');
+  function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+  function label(id){var t=taxonomy.filter(function(x){return x.id===id;})[0];return t?t.label:id;}
+  function render(){
+    box.innerHTML='';
+    if(idx>=items.length){
+      var s=window.ErrorTaggingCore.summarizeTagging(results);
+      box.appendChild(el('h2','Your error-tagging summary'));
+      box.appendChild(el('p','Items: '+s.answered+' · mean score: '+Math.round(s.meanScore*100)+'% · exact tag sets: '+Math.round(s.exactRate*100)+'%'));
+      box.appendChild(el('p',s.recommendation));
+      var list=document.createElement('ol');
+      items.forEach(function(it,i){
+        list.appendChild(el('li',it.error_tags.map(label).join(', ')+' — '+it.explanation+' (you scored '+Math.round(results[i].score*100)+'%)'));
+      });
+      box.appendChild(list);
+      return;
+    }
+    var it=items[idx];
+    box.appendChild(el('p','Item '+(idx+1)+' of '+items.length+' · '+it.difficulty+' · severity: '+it.severity,'sub'));
+    var prog=document.createElement('progress'); prog.max=items.length; prog.value=idx;
+    prog.setAttribute('aria-label','Practice progress'); box.appendChild(prog);
+    var p=el('p'); p.appendChild(el('strong','Prompt: ')); p.appendChild(document.createTextNode(it.prompt)); box.appendChild(p);
+    var card=el('div',null,'note'); card.appendChild(el('strong','Response'));
+    card.appendChild(el('p',it.response)); box.appendChild(card);
+    box.appendChild(el('p','Which error pattern(s) are present? Select all that apply:'));
+    var checks={};
+    taxonomy.forEach(function(t){
+      var lab=el('label'); var cb=document.createElement('input');
+      cb.type='checkbox'; cb.value=t.id; checks[t.id]=cb;
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(' '+t.label));
+      var wrap=el('p'); wrap.appendChild(lab); box.appendChild(wrap);
+    });
+    var reveal=el('div'); reveal.setAttribute('aria-live','polite');
+    var submit=el('button','Submit tags','btn primary'); submit.type='button';
+    submit.addEventListener('click',function(){
+      submit.disabled=true;
+      var picked=Object.keys(checks).filter(function(k){return checks[k].checked;});
+      var scored=window.ErrorTaggingCore.scoreTags(it,picked);
+      reveal.innerHTML='';
+      reveal.appendChild(el('h3',scored.correct?'Exact tag set':'Not quite',scored.correct?'':'warn'));
+      reveal.appendChild(el('p',scored.detail+' Score: '+Math.round(scored.score*100)+'%.'));
+      reveal.appendChild(el('p','Reference tags: '+it.error_tags.map(label).join(', ')+'.'));
+      reveal.appendChild(el('p',it.explanation));
+      var next=el('button',idx===items.length-1?'See summary':'Next item','btn primary');
+      next.type='button';
+      next.addEventListener('click',function(){results.push(scored);idx++;render();});
+      reveal.appendChild(next); next.focus();
+    });
+    var actions=el('div',null,'actions'); actions.appendChild(submit);
+    box.appendChild(actions); box.appendChild(reveal);
+  }
+  document.getElementById('restart').addEventListener('click',function(){idx=0;results=[];render();});
+  render();
+})();
+</script>
+</body>
+</html>

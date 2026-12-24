@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.4.2] - 2026-12-23
+
+### Added
+- Recommended AI Training Platforms section (canonical list in `career/recommended-platforms.md`, summarized in README and on the landing page): five disclosed referral links with a clear statement that the toolkit is independent, not affiliated with or endorsed by those platforms, and that all materials remain original and synthetic. The originality statement now notes platform names appear only in that referral section.
+- "Open to Remote Work" contact block in README and on the landing page (email + LinkedIn).
+- Google Search Console site-verification meta tag on the landing page.
+
 ## [0.4.1] - 2026-12-23
 
 ### Fixed

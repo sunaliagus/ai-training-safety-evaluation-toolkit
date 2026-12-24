@@ -1,9 +1,13 @@
 # Roadmap
 
-## v0.1.0 (current)
+## v0.2.0 (current)
+Beginner onboarding (GETTING-STARTED step-by-step guide + FAQ), Interactive Rubric Scorer, Rubric Quality Checker, dataset validator/converter CLI, and the first domain pack (Sales & Marketing).
+
+## v0.1.0
 Core rubrics, synthetic test sets, agreement calculator, guidelines, templates, career guidance, English + Indonesian language packs, failure taxonomy, calibration practice.
 
 ## Planned
+- **More domain packs** — biology & life science, customer service, education, e-commerce, following the Sales & Marketing pack format.
 - **More language packs** — community-contributed packs following the English/Indonesian structure.
 - **Larger calibration sets** — additional practice items per dimension with reference scores.
 - **Weighted kappa** in the calculator for ordinal scales, plus CSV export of disagreement lists.
@@ -13,4 +17,4 @@ Core rubrics, synthetic test sets, agreement calculator, guidelines, templates, 
 - **Worked QA audit example** — a full synthetic audit using the template and calculator together.
 
 ## Principles
-Original/synthetic material only; no employer or platform content ever; publication-safe safety examples; every dataset validated in CI.
+Original/synthetic material only; no employer or platform content ever; publication-safe safety examples; every dataset validated in CI; tools run offline with no uploads and no API keys.

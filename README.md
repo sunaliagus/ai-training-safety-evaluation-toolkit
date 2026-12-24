@@ -5,7 +5,9 @@
 
 An open-source toolkit for the people who train, test, and keep AI systems honest: **AI training specialists, AI safety reviewers, and AI evaluation / annotation professionals** — and for the QA teams at AI training platforms who calibrate them.
 
-Rubrics with real anchors. Synthetic test sets you can practise on. A working inter-rater agreement calculator. Guidelines for the craft, templates for the paperwork, and career guidance that respects confidentiality.
+Rubrics with real anchors. Synthetic test sets you can practise on. Working browser and CLI tools. Guidelines for the craft, templates for the paperwork, and career guidance that respects confidentiality.
+
+> **New here?** Start with **[GETTING-STARTED.md](GETTING-STARTED.md)** — a step-by-step beginner guide with a timed learning path (glossary → rubric → scored examples → calibration practice → agreement calculator → cheat sheets). Beginner questions are answered in the **[FAQ](docs/faq.md)**.
 
 ## Who this is for
 - **Specialists** who want consistent scores, stronger justifications, and calibration practice before and during projects.
@@ -17,7 +19,13 @@ Rubrics with real anchors. Synthetic test sets you can practise on. A working in
 |---|---|
 | [rubrics/](rubrics/README.md) | 12 ready-to-use 1–5 rubrics: instruction following, factuality, safety & refusal quality, helpfulness, tone, summarization, translation, reasoning, coding, A/B preference ranking, multimodal, agent & tool use |
 | [test-sets/](test-sets/README.md) | 105 synthetic JSONL prompts: hallucination, jailbreak/prompt injection, bias, privacy, over-refusal, ambiguity, multi-turn consistency |
+| [GETTING-STARTED.md](GETTING-STARTED.md) | Step-by-step beginner guide: the three jobs explained, timed learning path, first hour / first week plans |
+| [docs/faq.md](docs/faq.md) | Beginner FAQ: training vs. evaluation vs. safety, skills, coding, confidentiality basics |
 | [tools/agreement-calculator/](tools/agreement-calculator/README.md) | Browser + CLI tool: percent agreement, Cohen's kappa, Fleiss' kappa, distribution checks, disagreement lists |
+| [tools/rubric-scorer/](tools/rubric-scorer/README.md) | Interactive weighted-rubric scorer (browser, offline): 4 rubrics, partial credit, critical-failure caps, JSON/markdown export |
+| [tools/rubric-quality-checker/](tools/rubric-quality-checker/README.md) | Paste criteria, get flags for vague wording, stacked criteria, missing observable evidence, duplicates, overlong criteria |
+| [tools/dataset-tools/](tools/dataset-tools/README.md) | CLI dataset validator + CSV↔JSONL converter: duplicate/empty-field checks, line-numbered errors, summary stats |
+| [domain-packs/](domain-packs/README.md) | Domain evaluation packs — first pack: [Sales & Marketing](domain-packs/sales-and-marketing/README.md) (weighted rubric, 20 test prompts, scored examples) |
 | [guidelines/](guidelines/README.md) | Justifications, ambiguous cases, calibration, consistency, escalation, ethics & confidentiality, pre-submit checklist, rater wellbeing |
 | [templates/](templates/README.md) | Model evaluation report, safety findings summary, annotation QA audit, training-team feedback |
 | [career/](career/README.md) | Skill map, reading project descriptions, generic assessment/interview prep, NDA-safe public portfolio |
@@ -30,16 +38,16 @@ Rubrics with real anchors. Synthetic test sets you can practise on. A working in
 | [glossary.md](glossary.md) | 45 industry terms in plain English |
 
 ## Quick start
-1. **New to evaluation?** Read [glossary.md](glossary.md), then [guidelines/writing-strong-justifications.md](guidelines/writing-strong-justifications.md).
+1. **New to evaluation?** Follow [GETTING-STARTED.md](GETTING-STARTED.md) step by step.
 2. **Preparing for project work?** Score the [calibration exercises](calibration/README.md) and measure your agreement with the key using the [calculator](tools/agreement-calculator/README.md).
-3. **Running QA?** Start with the [annotation quality audit template](templates/annotation-quality-audit.md) and the calculator's distribution checks.
-4. **Validating datasets:** `node scripts/validate.mjs` · **Calculator tests:** `node --test tools/agreement-calculator/agreement.test.js`
+3. **Running QA?** Start with the [annotation quality audit template](templates/annotation-quality-audit.md), the [Rubric Quality Checker](tools/rubric-quality-checker/README.md), and the calculator's distribution checks.
+4. **Validating datasets:** `node scripts/validate.mjs` · **Tool tests:** `node --test tools/agreement-calculator/agreement.test.js tools/rubric-scorer/rubric-scorer.test.js tools/rubric-quality-checker/checker.test.js tools/dataset-tools/dataset-tools.test.mjs`
 
 ## Originality & confidentiality statement
 Everything in this repository is **original and synthetic, created for education**. It contains **no material from any employer, client, or AI training platform**: no internal rubrics, no project data, no real assessment questions, no model outputs from confidential work. Company and platform names are deliberately not used; references are to "AI training platforms" generically. Safety test prompts are publication-safe — they test refusal behaviour without providing instructions that facilitate wrongdoing. If you contribute, the same rules apply: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap
-See [ROADMAP.md](ROADMAP.md): more language packs, larger calibration sets, weighted kappa, multimodal and agent-trajectory examples.
+See [ROADMAP.md](ROADMAP.md): more language and domain packs, larger calibration sets, weighted kappa, multimodal and agent-trajectory examples.
 
 ## Contributing
 Issues and pull requests welcome — original material only. See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Security concerns: [SECURITY.md](SECURITY.md).

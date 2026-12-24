@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Format follows Keep a Changelog; versions follow Semantic Versioning.
 
+## [0.2.0] - 2026-12-23
+
+### Added
+- `GETTING-STARTED.md`: step-by-step beginner guide — AI training/evaluation/safety in plain language, timed learning path (glossary → rubric → scored examples → calibration → agreement calculator → cheat sheets), first-hour and first-week plans. Linked from README and the landing page ("New here? Start in 4 steps").
+- `docs/faq.md`: beginner FAQ (training vs. evaluation vs. safety vs. red teaming, skills, coding, what platforms look for generically, practice, confidentiality/NDA basics).
+- Interactive Rubric Scorer (`tools/rubric-scorer/`): browser tool, offline, 4 weighted rubrics with partial credit and critical-failure score caps, JSON download + markdown export, with tests.
+- Rubric Quality Checker (`tools/rubric-quality-checker/`): browser tool flagging vague wording, stacked criteria, missing observable evidence, duplicates, and overlong criteria, with sample rubric and tests.
+- Dataset tools CLI (`tools/dataset-tools/`): CSV↔JSONL converter, validator (required/empty fields, duplicate ids and prompts, line-numbered parse errors), summary stats, with sample data and tests.
+- Domain packs (`domain-packs/`): pack format index plus the first pack, Sales & Marketing — weighted rubric, 20 synthetic test prompts, 2 scored examples.
+- CI now runs all tool test suites; JSONL validation covers the new domain-pack test set.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

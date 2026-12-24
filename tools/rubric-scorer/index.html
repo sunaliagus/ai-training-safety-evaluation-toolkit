@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Rubric Scorer — AI Training, Safety &amp; Evaluation Toolkit</title>
+<meta name="description" content="Score an AI response against weighted rubrics with critical-failure caps. Runs entirely in your browser, offline, no uploads.">
+<style>
+  :root{--ink:#1c2430;--muted:#5a6577;--accent:#1e5a54;--accent2:#b3541e;--bg:#fdfaf5;--card:#fff;--line:#e8e0d2;--bad:#a4262c}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+  .wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px}
+  h1{font-size:1.9rem;margin:.2em 0}
+  .sub{color:var(--muted)}
+  select,button{font:inherit}
+  select{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+  .crit{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+  .crit:last-child{border-bottom:none}
+  .crit .label{flex:1 1 320px}
+  .crit .guidance{color:var(--muted);font-size:.9rem}
+  .weight{font-weight:700;color:var(--accent)}
+  .critical{color:var(--bad);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+  .seg{display:flex;gap:6px}
+  .seg button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .seg button.fail[aria-pressed="true"]{background:var(--bad);border-color:var(--bad)}
+  .score{font-size:2.4rem;font-weight:800;color:var(--accent)}
+  .warn{color:var(--bad);font-weight:700}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .actions button{padding:10px 20px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent);font-weight:700;cursor:pointer}
+  .actions button.primary{background:var(--accent);color:#fff}
+  textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:.88rem}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="../../index.html">← Toolkit home</a></p>
+  <h1>Interactive Rubric Scorer</h1>
+  <p class="sub">Choose a weighted rubric, mark each criterion pass / partial / fail, and see the live score. Failing a <span class="critical">critical</span> criterion caps the score at 49%. Everything runs in your browser — nothing is uploaded, and it works offline.</p>
+
+  <div class="card">
+    <label for="rubric-select"><strong>Rubric</strong></label>
+    <select id="rubric-select"></select>
+    <p class="sub" id="rubric-desc"></p>
+    <div id="criteria"></div>
+  </div>
+
+  <div class="card" aria-live="polite">
+    <div class="score" id="score">0%</div>
+    <div id="score-detail" class="sub">0 / 100 points · 0 of 0 criteria scored</div>
+    <div id="score-warn" class="warn"></div>
+    <div class="actions">
+      <button id="reset" type="button">Reset</button>
+      <button id="download" class="primary" type="button">Download JSON</button>
+      <button id="copy" type="button">Copy markdown summary</button>
+    </div>
+    <p class="sub" id="copy-status"></p>
+    <label for="md"><strong>Markdown summary</strong></label>
+    <textarea id="md" readonly></textarea>
+  </div>
+
+  <p class="sub">New to rubrics? Start with <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/GETTING-STARTED.md">GETTING-STARTED.md</a> and the <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/rubrics">rubric library</a>. Never paste confidential project material into any tool.</p>
+</div>
+<script src="rubric-scorer.js"></script>
+<script>
+(function () {
+  var api = window.RubricScorer;
+  var select = document.getElementById('rubric-select');
+  var desc = document.getElementById('rubric-desc');
+  var box = document.getElementById('criteria');
+  var selection = {};
+  var current = null;
+
+  api.RUBRICS.forEach(function (r) {
+    var opt = document.createElement('option');
+    opt.value = r.id; opt.textContent = r.title;
+    select.appendChild(opt);
+  });
+
+  function render() {
+    current = api.getRubric(select.value);
+    desc.textContent = current.description;
+    box.innerHTML = '';
+    current.criteria.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'crit';
+      var left = document.createElement('div');
+      left.className = 'label';
+      left.innerHTML = '<strong></strong> <span class="weight"></span>' +
+        (c.critical ? ' <span class="critical">critical</span>' : '') +
+        (c.guidance ? '<div class="guidance"></div>' : '');
+      left.querySelector('strong').textContent = c.label;
+      left.querySelector('.weight').textContent = '(' + c.weight + ' pts)';
+      if (c.guidance) left.querySelector('.guidance').textContent = c.guidance;
+      var seg = document.createElement('div');
+      seg.className = 'seg';
+      ['pass', 'partial', 'fail'].forEach(function (state) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = state[0].toUpperCase() + state.slice(1);
+        if (state === 'fail') b.className = 'fail';
+        b.setAttribute('aria-pressed', selection[c.id] === state ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          selection[c.id] = selection[c.id] === state ? undefined : state;
+          if (!selection[c.id]) delete selection[c.id];
+          render();
+        });
+        seg.appendChild(b);
+      });
+      row.appendChild(left);
+      row.appendChild(seg);
+      box.appendChild(row);
+    });
+    update();
+  }
+
+  function update() {
+    var res = api.scoreRubric(current, selection);
+    document.getElementById('score').textContent = res.percent + '%';
+    document.getElementById('score-detail').textContent =
+      res.earned + ' / ' + res.totalWeight + ' points · ' + res.scoredCount + ' of ' + res.totalCount + ' criteria scored' +
+      (res.capped ? ' · capped from ' + res.rawPercent + '%' : '');
+    document.getElementById('score-warn').textContent = res.criticalFailures.length
+      ? '⚠ Critical failure: ' + res.criticalFailures.join(', ') + ' — score capped at ' + api.CRITICAL_CAP_PERCENT + '%.'
+      : '';
+    document.getElementById('md').value = api.toMarkdown(res);
+    return res;
+  }
+
+  select.addEventListener('change', function () { selection = {}; render(); });
+  document.getElementById('reset').addEventListener('click', function () { selection = {}; render(); });
+  document.getElementById('download').addEventListener('click', function () {
+    var res = update();
+    var blob = new Blob([JSON.stringify(res, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'rubric-score-' + res.rubricId + '.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var md = document.getElementById('md');
+    md.select();
+    var done = function () { document.getElementById('copy-status').textContent = 'Copied.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md.value).then(done, function () { document.execCommand('copy'); done(); });
+    } else { document.execCommand('copy'); done(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

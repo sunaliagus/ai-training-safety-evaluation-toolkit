@@ -20,6 +20,11 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - name: Validate JSONL datasets
         run: node scripts/validate.mjs
+      - name: Check generated data is up to date
+        run: |
+          node scripts/build-glossary.mjs --check
+          node scripts/build-testset-data.mjs --check
+          node scripts/build-calibration-data.mjs --check
       - name: Run agreement calculator tests
         run: node --test tools/agreement-calculator/agreement.test.js
       - name: Run rubric scorer tests

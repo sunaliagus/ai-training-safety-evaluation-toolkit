@@ -25,6 +25,7 @@ jobs:
           node scripts/build-glossary.mjs --check
           node scripts/build-testset-data.mjs --check
           node scripts/build-calibration-data.mjs --check
+          node scripts/build-practice-data.mjs --check
       - name: Run agreement calculator tests
         run: node --test tools/agreement-calculator/agreement.test.js
       - name: Run rubric scorer tests
@@ -33,6 +34,8 @@ jobs:
         run: node --test tools/rubric-quality-checker/checker.test.js
       - name: Run dataset tools tests
         run: node --test tools/dataset-tools/dataset-tools.test.mjs
+      - name: Run practice lab tests
+        run: node --test assets/simulator-core.test.js tools/justification-builder/builder.test.js
       - name: Smoke-test calculator CLI
         run: node tools/agreement-calculator/cli.js tools/agreement-calculator/sample-rater-a.csv tools/agreement-calculator/sample-rater-b.csv tools/agreement-calculator/sample-rater-c.json
       - name: Smoke-test dataset tools CLI

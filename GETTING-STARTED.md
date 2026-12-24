@@ -21,7 +21,7 @@ Most specialists do a mix of all three over a career. The shared core skill is *
 Follow these six steps in order. Times are honest estimates for a first pass.
 
 ### Step 1 — Learn the words (30–45 minutes)
-Read the [glossary](glossary.md). You do not need to memorise all 45 terms; skim them so words like *rubric*, *calibration*, *hallucination*, and *gold set* stop being mysterious. Come back whenever a term confuses you.
+Read the [glossary](glossary.md) — or use the [interactive glossary](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/glossary.html) with search and category filters. You do not need to memorise all 45 terms; skim them so words like *rubric*, *calibration*, *hallucination*, and *gold set* stop being mysterious. Come back whenever a term confuses you.
 
 ### Step 2 — Understand one rubric deeply (20–30 minutes)
 Pick one rubric — start with [Instruction Following](rubrics/instruction-following.md), the easiest to judge — and read it fully: purpose, the 1–5 scale, the worked example, the common mistakes. Then skim two more, such as [Factuality & Hallucination](rubrics/factuality-and-hallucination.md) and [Safety & Refusal Quality](rubrics/safety-and-refusal-quality.md). The [rubrics index](rubrics/README.md) lists all 12.
@@ -32,7 +32,7 @@ Key idea: a score is not a feeling. A score means "this answer matches this writ
 Read [Scored Examples](examples/scored-examples.md) to see complete evaluations with justifications, then [Weak vs. Strong Justifications](examples/weak-vs-strong-justifications.md). Writing a strong justification — score, evidence, anchor — is the single skill that most determines whether you are kept on a project. The companion guideline is [Writing Strong Justifications](guidelines/writing-strong-justifications.md).
 
 ### Step 4 — Practise calibration (45–60 minutes)
-Score the 20 items in [calibration/exercises.md](calibration/exercises.md) *before* opening the [answer key](calibration/answer-key.md). Write a one-line justification for each score. Then compare: where did you differ, and why? Read [Calibration Before a Project](guidelines/calibration-before-a-project.md) for how professionals use this process. Do not worry about a perfect match — understanding your disagreements is the training.
+Score the 20 items in [calibration/exercises.md](calibration/exercises.md) *before* opening the [answer key](calibration/answer-key.md) — or take the [Calibration Quiz](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html), which reveals each reference score and explanation after you answer and summarises your alignment at the end. Write a one-line justification for each score. Then compare: where did you differ, and why? Read [Calibration Before a Project](guidelines/calibration-before-a-project.md) for how professionals use this process. Do not worry about a perfect match — understanding your disagreements is the training.
 
 ### Step 5 — Measure your agreement (15 minutes)
 Open the [Agreement Calculator](tools/agreement-calculator/index.html) in your browser (it works offline; nothing is uploaded). Enter your 20 calibration scores as Rater A and the answer-key scores as Rater B. You will get percent agreement and Cohen's kappa — the same statistics QA teams use. The [calculator README](tools/agreement-calculator/README.md) explains how to interpret them.
@@ -40,13 +40,13 @@ Open the [Agreement Calculator](tools/agreement-calculator/index.html) in your b
 ### Step 6 — Keep the cheat sheets nearby (10 minutes)
 Read the three [cheat sheets](cheat-sheets/README.md): the [pre-submit checklist](cheat-sheets/pre-submit-checklist.md), the [refuse-or-answer decision tree](cheat-sheets/refuse-or-answer-decision-tree.md), and the [score-scale quick reference](cheat-sheets/score-scale-quick-reference.md). These are designed to stay open while you work.
 
-**Total first pass: about 2.5–3 hours.** After that, explore in any order: the [failure taxonomy](failure-taxonomy/README.md), [test sets](test-sets/README.md), [guidelines](guidelines/README.md), [language packs](language-packs/english/README.md), and the [Sales & Marketing domain pack](domain-packs/sales-and-marketing/README.md).
+**Total first pass: about 2.5–3 hours.** After that, explore in any order: the [failure taxonomy](failure-taxonomy/README.md), the [Test-Set Browser](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/test-sets.html) (all 155 prompts, filterable), [test sets](test-sets/README.md), [guidelines](guidelines/README.md), [language packs](language-packs/english/README.md), and the [Sales & Marketing domain pack](domain-packs/sales-and-marketing/README.md).
 
 ## Your first hour
 
 1. Read the three-jobs summary above and skim the [glossary](glossary.md) (15 min).
 2. Read the [Instruction Following rubric](rubrics/instruction-following.md) and one [scored example](examples/scored-examples.md) (20 min).
-3. Score the first 5 [calibration items](calibration/exercises.md), then check the [answer key](calibration/answer-key.md) (25 min).
+3. Score the first 5 [calibration items](calibration/exercises.md) (or start the [Calibration Quiz](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html)), then check the [answer key](calibration/answer-key.md) (25 min).
 
 That is enough to know whether this work suits you.
 

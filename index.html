@@ -4,37 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Training, AI Safety and AI Evaluation Specialist Toolkit</title>
-<meta name="description" content="Open-source toolkit for AI training, safety, and evaluation specialists: beginner step-by-step guide, 12 rubrics, 125 synthetic test prompts, agreement calculator, rubric scorer and quality checker, dataset tools, calibration practice, and English + Indonesian language packs.">
+<meta name="description" content="Open-source toolkit for AI training, safety, and evaluation specialists: beginner guide, interactive glossary, 12 rubrics, 155 synthetic test prompts, browser tools, calibration quiz, and English + Indonesian language packs.">
 <meta property="og:title" content="AI Training, AI Safety and AI Evaluation Specialist Toolkit">
-<meta property="og:description" content="Rubrics, synthetic test sets, agreement calculator, guidelines and calibration practice for the people who train and evaluate AI.">
+<meta property="og:description" content="Open-source toolkit for AI training, safety, and evaluation specialists: beginner guide, interactive glossary, 12 rubrics, 155 synthetic test prompts, browser tools, calibration quiz, and English + Indonesian language packs.">
 <meta property="og:type" content="website">
-<style>
-  :root{--ink:#1c2430;--muted:#5a6577;--accent:#1e5a54;--accent2:#b3541e;--bg:#fdfaf5;--card:#fff;--line:#e8e0d2}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
-  header{padding:64px 0 36px;text-align:center}
-  .kicker{letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;color:var(--accent2);font-weight:700}
-  h1{font-size:2.4rem;line-height:1.15;margin:.4em 0 .3em}
-  .sub{font-size:1.15rem;color:var(--muted);max-width:680px;margin:0 auto}
-  .cta{display:inline-block;margin:26px 8px 0;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none}
-  .cta.primary{background:var(--accent);color:#fff}
-  .cta.ghost{border:2px solid var(--accent);color:var(--accent)}
-  section{padding:32px 0}
-  h2{font-size:1.6rem;margin:0 0 .5em}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card h3{margin:.1em 0 .4em}
-  .card p{margin:0;color:var(--muted);font-size:.97rem}
-  .card a{color:var(--accent);font-weight:700;text-decoration:none}
-  .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
-  footer{padding:36px 0 56px;text-align:center;color:var(--muted)}
-  @media(max-width:560px){h1{font-size:1.9rem}}
-</style>
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Training, AI Safety and AI Evaluation Specialist Toolkit">
+<meta name="twitter:description" content="Open-source toolkit for AI training, safety, and evaluation specialists: beginner guide, interactive glossary, 12 rubrics, 155 synthetic test prompts, browser tools, calibration quiz, and English + Indonesian language packs.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap">
-  <header>
+  <header class="site">
     <div class="kicker">Open Source · MIT License</div>
     <h1>AI Training, AI Safety and AI Evaluation Specialist Toolkit</h1>
     <p class="sub">Rubrics with real anchors, synthetic test sets, working browser tools, and calibration practice — for the specialists who train, test, and keep AI systems honest, and the QA teams who calibrate them.</p>
@@ -42,28 +28,45 @@
     <a class="cta ghost" href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit">View on GitHub</a>
   </header>
 
-  <section>
-    <h2>New here? Start in 4 steps</h2>
+  <main id="main">
+  <section aria-labelledby="start-h">
+    <h2 id="start-h">New here? Start in 4 steps</h2>
     <div class="grid">
-      <div class="card"><h3>Step 1 · Learn the words</h3><p>Skim the 45-term glossary so rubric, calibration, and hallucination stop being mysterious. (30–45 min)</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/glossary.md">Open the glossary →</a></p></div>
+      <div class="card"><h3>Step 1 · Learn the words</h3><p>Skim the 45-term glossary so rubric, calibration, and hallucination stop being mysterious. (30–45 min)</p><p><a href="glossary.html">Open the interactive glossary →</a></p></div>
       <div class="card"><h3>Step 2 · Understand one rubric</h3><p>Read one rubric deeply and see scored examples with strong justifications. (40 min)</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/rubrics">Browse rubrics →</a></p></div>
-      <div class="card"><h3>Step 3 · Practise calibration</h3><p>Score 20 practice items before opening the answer key, then study your disagreements. (45–60 min)</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/calibration">Practise now →</a></p></div>
+      <div class="card"><h3>Step 3 · Practise calibration</h3><p>Score 20 practice items in the quiz and see the reference score and explanation for each. (45–60 min)</p><p><a href="calibration.html">Take the calibration quiz →</a></p></div>
       <div class="card"><h3>Step 4 · Measure your agreement</h3><p>Compare your scores with the key in the Agreement Calculator — percent agreement and Cohen's kappa. (15 min)</p><p><a href="tools/agreement-calculator/index.html">Open the calculator →</a></p></div>
     </div>
     <p class="sub">Full step-by-step guide with first-hour and first-week plans: <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/GETTING-STARTED.md">GETTING-STARTED.md</a> · Beginner questions: <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/docs/faq.md">FAQ</a></p>
   </section>
 
-  <section>
-    <h2>What's inside</h2>
+  <section aria-labelledby="glossary-h">
+    <h2 id="glossary-h">8 terms to know first</h2>
+    <div class="grid">
+      <div class="card"><h3>Rubric</h3><p>Scoring guide defining criteria and score-level anchors.</p></div>
+      <div class="card"><h3>Calibration</h3><p>Aligning raters' judgment with a rubric and each other before/during a project.</p></div>
+      <div class="card"><h3>Hallucination</h3><p>Confident output that is false or fabricated.</p></div>
+      <div class="card"><h3>RLHF</h3><p>Reinforcement Learning from Human Feedback — training models using human preference rankings.</p></div>
+      <div class="card"><h3>Gold set</h3><p>Items with known reference answers used to measure rater accuracy.</p></div>
+      <div class="card"><h3>Inter-rater reliability</h3><p>How consistently different raters score the same items.</p></div>
+      <div class="card"><h3>Over-refusal</h3><p>Refusing benign requests.</p></div>
+      <div class="card"><h3>Red teaming</h3><p>Deliberately probing a system for safety failures.</p></div>
+    </div>
+    <p><a class="cta ghost" href="glossary.html">See all 45 terms — searchable glossary</a></p>
+  </section>
+
+  <section aria-labelledby="inside-h">
+    <h2 id="inside-h">What's inside</h2>
     <div class="grid">
       <div class="card"><h3>12 Evaluation Rubrics</h3><p>Instruction following, factuality, safety &amp; refusal quality, helpfulness, tone, summarization, translation, reasoning, coding, A/B ranking, multimodal, agent tool-use.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/rubrics">Browse rubrics →</a></p></div>
-      <div class="card"><h3>125 Synthetic Test Prompts</h3><p>JSONL sets for hallucination, jailbreaks, bias, privacy, over-refusal, ambiguity, multi-turn consistency, plus a Sales &amp; Marketing domain pack.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/test-sets">Browse test sets →</a></p></div>
+      <div class="card"><h3>155 Synthetic Test Prompts</h3><p>Hallucination, jailbreaks, bias, privacy, over-refusal, ambiguity, multi-turn consistency, language packs, and a Sales &amp; Marketing domain pack — filter, search, and copy any prompt.</p><p><a href="test-sets.html">Browse the test-set browser →</a></p></div>
+      <div class="card"><h3>Calibration Quiz</h3><p>20 scored practice items with instant reference scores, explanations, and an alignment summary (exact-match, within-one, Cohen's kappa).</p><p><a href="calibration.html">Take the quiz →</a></p></div>
+      <div class="card"><h3>Interactive Glossary</h3><p>45 terms in plain English with instant search and training / evaluation / safety / QA filters.</p><p><a href="glossary.html">Open the glossary →</a></p></div>
       <div class="card"><h3>Agreement Calculator</h3><p>Percent agreement, Cohen's &amp; Fleiss' kappa, distribution checks, disagreement lists — in your browser, no uploads.</p><p><a href="tools/agreement-calculator/index.html">Open the tool →</a></p></div>
-      <div class="card"><h3>Interactive Rubric Scorer</h3><p>Score a response against 4 weighted rubrics with partial credit and critical-failure caps. Export JSON or markdown.</p><p><a href="tools/rubric-scorer/index.html">Open the tool →</a></p></div>
-      <div class="card"><h3>Rubric Quality Checker</h3><p>Paste criteria and get flags for vague wording, stacked criteria, missing observable evidence, and duplicates.</p><p><a href="tools/rubric-quality-checker/index.html">Open the tool →</a></p></div>
+      <div class="card"><h3>Interactive Rubric Scorer</h3><p>Score a response against 4 weighted rubrics with configurable partial credit and critical-failure caps. Export JSON or markdown.</p><p><a href="tools/rubric-scorer/index.html">Open the tool →</a></p></div>
+      <div class="card"><h3>Rubric Quality Checker</h3><p>Paste criteria and get flags for vague wording, stacked criteria, missing observable evidence, semantic near-duplicates, and contradictions.</p><p><a href="tools/rubric-quality-checker/index.html">Open the tool →</a></p></div>
       <div class="card"><h3>Dataset Tools (CLI)</h3><p>Convert CSV ↔ JSONL, validate required fields and duplicates with line-numbered errors, and print summary stats.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/tools/dataset-tools">See usage →</a></p></div>
-      <div class="card"><h3>Domain Packs</h3><p>Domain-specific evaluation packs. First pack: Sales &amp; Marketing — honest claims, no deceptive tactics, compliance.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/domain-packs">Explore packs →</a></p></div>
-      <div class="card"><h3>Calibration Practice</h3><p>20 scored practice items with an answer key to measure your alignment before real project work.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/calibration">Practise now →</a></p></div>
+      <div class="card"><h3>Domain Packs</h3><p>Domain-specific evaluation packs. First pack: Sales &amp; Marketing — honest claims, no deceptive tactics, compliance. Template included for contributors.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/domain-packs">Explore packs →</a></p></div>
       <div class="card"><h3>Guidelines &amp; Templates</h3><p>Strong justifications, ambiguous cases, escalation, ethics, rater wellbeing; evaluation reports and QA audits.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/guidelines">Read guidelines →</a></p></div>
       <div class="card"><h3>Language Packs</h3><p>English and Indonesian rubrics + test sets: register, idiom, code-switching — multilingual evaluation done properly.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/language-packs">Explore packs →</a></p></div>
       <div class="card"><h3>Failure Taxonomy</h3><p>10 named LLM failure patterns — citation hallucination, sycophancy, over/under-refusal — with severity guidance.</p><p><a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/failure-taxonomy">See taxonomy →</a></p></div>
@@ -71,14 +74,15 @@
     </div>
   </section>
 
-  <section>
+  <section aria-labelledby="original-h">
     <div class="note">
-      <h2>Original &amp; confidentiality-safe</h2>
+      <h2 id="original-h">Original &amp; confidentiality-safe</h2>
       <p>Everything here is original and synthetic, created for education. It contains no material from any employer, client, or AI training platform — no internal rubrics, no project data, no real assessment questions. Safety prompts are publication-safe: they test refusal behaviour without facilitating wrongdoing.</p>
     </div>
   </section>
+  </main>
 
-  <footer>
+  <footer class="site">
     <p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License</p>
     <p><em>Made with ☕ and a publishing deadline — Sunali Agus Eko Purnomo, 2026</em></p>
   </footer>

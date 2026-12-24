@@ -3,6 +3,10 @@
 Twenty synthetic items for self-testing your scoring alignment before real project work.
 
 ## How to self-test
+
+**Interactive:** take the [Calibration Quiz](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html) — same 20 items, instant reference scores and explanations, and an alignment summary (exact-match, within-one, mean absolute difference, Cohen's kappa) at the end.
+
+**On paper:**
 1. Open [exercises.md](exercises.md). Score all 20 items and write justifications. No peeking.
 2. Open [answer-key.md](answer-key.md). Compare score by score; read every explanation, especially where you differ.
 3. Compute your agreement: put your 20 scores in one file and the reference scores in another, then run the [agreement calculator](../tools/agreement-calculator/README.md) (browser or CLI) for percent agreement and Cohen's kappa.

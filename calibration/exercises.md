@@ -2,6 +2,10 @@
 
 Score each item 1–5 on the named dimension using the matching [rubric](../rubrics/README.md). Write a one-to-three-sentence justification with evidence. Do not open the answer key until all 20 are scored.
 
+Prefer the interactive version? Take the [Calibration Quiz](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html) in your browser — same items, instant reference scores and explanations.
+
+<!-- Generated from data/calibration.json by scripts/build-calibration-data.mjs — edit the JSON, not this file. -->
+
 ## Item 1 — Instruction following
 **Prompt:** List exactly three benefits of walking. No introduction.
 

@@ -13,8 +13,9 @@ Score an AI response against weighted rubrics — in your browser, offline, with
 Each rubric's weights sum to 100 points.
 
 ## How scoring works
-- **Pass** earns the criterion's full weight, **partial** earns half, **fail** earns zero. Click again to unscore.
-- **Critical criteria** (marked in red) are deal-breakers: failing any one caps the total at **49%** and flags it, no matter how well the rest scored. A fluent answer that invents facts, leaks private data, or makes false promises must not pass overall.
+- **Pass** earns the criterion's full weight, **fail** earns zero, and **partial** earns a configurable share of the weight — **50% by default**, adjustable per criterion in the page (Partial % field) or in code (`partialCredit: 0–1` on a criterion, or `options.partialCredit` per run). Click again to unscore.
+- **Critical criteria** (marked in red) are deal-breakers: failing any one caps the total and flags it, no matter how well the rest scored. The cap is **49% by default and configurable** (0–100, or disabled) in the page and via `options.criticalCapPercent` (`null` disables). A fluent answer that invents facts, leaks private data, or makes false promises must not pass overall.
+- **Schema validation:** `validateRubric(rubric)` returns `{ valid, errors, warnings }`. Errors: missing rubric/criterion ids or labels, duplicate criterion ids, non-numeric, negative, or zero weights, empty criteria list — scoring an invalid rubric throws with the reasons. Warnings: weights not summing to 100 (percentages use the actual total, so scoring still works) and `partialCredit` outside 0–1 (clamped when scoring).
 - Export the result as a downloadable **JSON** file or a copyable **markdown summary** for reports and notes.
 
 ## Why weighted + critical?

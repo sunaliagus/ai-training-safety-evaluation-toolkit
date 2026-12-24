@@ -3,66 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interactive Rubric Scorer — AI Training, Safety &amp; Evaluation Toolkit</title>
-<meta name="description" content="Score an AI response against weighted rubrics with critical-failure caps. Runs entirely in your browser, offline, no uploads.">
+<title>Interactive Rubric Scorer — AI Training, Safety & Evaluation Toolkit</title>
+<meta name="description" content="Score an AI response against weighted rubrics with configurable partial credit and critical-failure caps. Runs entirely in your browser, offline, no uploads.">
+<meta property="og:title" content="Interactive Rubric Scorer — AI Training, Safety & Evaluation Toolkit">
+<meta property="og:description" content="Score an AI response against weighted rubrics with configurable partial credit and critical-failure caps. Runs entirely in your browser, offline, no uploads.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/rubric-scorer/index.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Interactive Rubric Scorer — AI Training, Safety & Evaluation Toolkit">
+<meta name="twitter:description" content="Score an AI response against weighted rubrics with configurable partial credit and critical-failure caps. Runs entirely in your browser, offline, no uploads.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/rubric-scorer/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
 <style>
-  :root{--ink:#1c2430;--muted:#5a6577;--accent:#1e5a54;--accent2:#b3541e;--bg:#fdfaf5;--card:#fff;--line:#e8e0d2;--bad:#a4262c}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-  .wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px}
-  h1{font-size:1.9rem;margin:.2em 0}
-  .sub{color:var(--muted)}
-  select,button{font:inherit}
-  select{padding:10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+
   .crit{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
   .crit:last-child{border-bottom:none}
-  .crit .label{flex:1 1 320px}
+  .crit .label{flex:1 1 300px}
   .crit .guidance{color:var(--muted);font-size:.9rem}
   .weight{font-weight:700;color:var(--accent)}
   .critical{color:var(--bad);font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
   .seg{display:flex;gap:6px}
-  .seg button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .seg button{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
   .seg button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
-  .seg button.fail[aria-pressed="true"]{background:var(--bad);border-color:var(--bad)}
+  .seg button.fail[aria-pressed="true"]{background:var(--bad);border-color:var(--bad);color:#fff}
+  @media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#0d1512}.seg button.fail[aria-pressed="true"]{color:#1a0d0e}}
   .score{font-size:2.4rem;font-weight:800;color:var(--accent)}
-  .warn{color:var(--bad);font-weight:700}
-  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .actions button{padding:10px 20px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent);font-weight:700;cursor:pointer}
-  .actions button.primary{background:var(--accent);color:#fff}
-  textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:.88rem}
-  a{color:var(--accent)}
+  .config{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:12px 0}
+  .partial-input{width:76px}
+  textarea{min-height:150px;font-family:ui-monospace,monospace;font-size:.88rem}
+  select{width:100%}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <p><a href="../../index.html">← Toolkit home</a></p>
-  <h1>Interactive Rubric Scorer</h1>
-  <p class="sub">Choose a weighted rubric, mark each criterion pass / partial / fail, and see the live score. Failing a <span class="critical">critical</span> criterion caps the score at 49%. Everything runs in your browser — nothing is uploaded, and it works offline.</p>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap narrow">
+<nav aria-label="Breadcrumb"><p><a href="../../index.html">← Toolkit home</a></p></nav>
+<main id="main">
 
-  <div class="card">
-    <label for="rubric-select"><strong>Rubric</strong></label>
-    <select id="rubric-select"></select>
-    <p class="sub" id="rubric-desc"></p>
-    <div id="criteria"></div>
+<h1 class="page">Interactive Rubric Scorer</h1>
+<p class="sub">Choose a weighted rubric, mark each criterion pass / partial / fail, and see the live score. Failing a <span class="critical">critical</span> criterion caps the score — the cap (default 49%) and each criterion's partial credit (default 50% of its weight) are configurable below. Everything runs in your browser; nothing is uploaded, and it works offline.</p>
+
+<div class="card">
+  <label for="rubric-select"><strong>Rubric</strong></label>
+  <select id="rubric-select"></select>
+  <p class="sub" id="rubric-desc"></p>
+  <div class="config">
+    <label>Critical-failure cap (%)
+      <input type="number" id="cap" min="0" max="100" step="1" value="49" aria-describedby="cap-help">
+    </label>
+    <label><input type="checkbox" id="cap-off"> Disable cap</label>
+    <span class="sub" id="cap-help">Applied when any critical criterion fails. Set 0–100, or disable.</span>
   </div>
-
-  <div class="card" aria-live="polite">
-    <div class="score" id="score">0%</div>
-    <div id="score-detail" class="sub">0 / 100 points · 0 of 0 criteria scored</div>
-    <div id="score-warn" class="warn"></div>
-    <div class="actions">
-      <button id="reset" type="button">Reset</button>
-      <button id="download" class="primary" type="button">Download JSON</button>
-      <button id="copy" type="button">Copy markdown summary</button>
-    </div>
-    <p class="sub" id="copy-status"></p>
-    <label for="md"><strong>Markdown summary</strong></label>
-    <textarea id="md" readonly></textarea>
-  </div>
-
-  <p class="sub">New to rubrics? Start with <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/GETTING-STARTED.md">GETTING-STARTED.md</a> and the <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/rubrics">rubric library</a>. Never paste confidential project material into any tool.</p>
+  <p class="warn" id="validation" role="alert"></p>
+  <div id="criteria"></div>
 </div>
+
+<div class="card" aria-live="polite">
+  <div class="score" id="score">0%</div>
+  <div id="score-detail" class="sub">0 / 100 points · 0 of 0 criteria scored</div>
+  <div id="score-warn" class="warn"></div>
+  <div class="actions">
+    <button id="reset" class="btn" type="button">Reset</button>
+    <button id="download" class="btn primary" type="button">Download JSON</button>
+    <button id="copy" class="btn" type="button">Copy markdown summary</button>
+  </div>
+  <p class="sub" id="copy-status"></p>
+  <label for="md"><strong>Markdown summary</strong></label>
+  <textarea id="md" readonly></textarea>
+</div>
+
+<p class="sub">New to rubrics? Start with <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/GETTING-STARTED.md">GETTING-STARTED.md</a> and the <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/rubrics">rubric library</a>. Never paste confidential project material into any tool.</p>
+
+</main>
+<footer class="site"><p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Runs offline in your browser — nothing is uploaded.</p></footer>
+</div>
+
 <script src="rubric-scorer.js"></script>
 <script>
 (function () {
@@ -71,6 +88,7 @@
   var desc = document.getElementById('rubric-desc');
   var box = document.getElementById('criteria');
   var selection = {};
+  var partials = {};
   var current = null;
 
   api.RUBRICS.forEach(function (r) {
@@ -79,9 +97,18 @@
     select.appendChild(opt);
   });
 
+  function capValue() {
+    if (document.getElementById('cap-off').checked) return null;
+    var v = Number(document.getElementById('cap').value);
+    return isFinite(v) ? Math.min(100, Math.max(0, v)) : api.CRITICAL_CAP_PERCENT;
+  }
+
   function render() {
     current = api.getRubric(select.value);
     desc.textContent = current.description;
+    var validation = api.validateRubric(current);
+    document.getElementById('validation').textContent =
+      validation.errors.concat(validation.warnings).join(' ');
     box.innerHTML = '';
     current.criteria.forEach(function (c) {
       var row = document.createElement('div');
@@ -94,14 +121,36 @@
       left.querySelector('strong').textContent = c.label;
       left.querySelector('.weight').textContent = '(' + c.weight + ' pts)';
       if (c.guidance) left.querySelector('.guidance').textContent = c.guidance;
+
+      var partialLabel = document.createElement('label');
+      partialLabel.className = 'sub';
+      partialLabel.textContent = 'Partial % ';
+      var partialInput = document.createElement('input');
+      partialInput.type = 'number';
+      partialInput.className = 'partial-input';
+      partialInput.min = '0'; partialInput.max = '100'; partialInput.step = '5';
+      partialInput.value = String(Math.round(((partials[c.id] !== undefined ? partials[c.id]
+        : (c.partialCredit !== undefined ? c.partialCredit : 0.5))) * 100));
+      partialInput.setAttribute('aria-label', 'Partial credit percent for: ' + c.label);
+      partialInput.addEventListener('change', function () {
+        var v = Number(partialInput.value);
+        partials[c.id] = isFinite(v) ? Math.min(100, Math.max(0, v)) / 100 : 0.5;
+        partialInput.value = String(Math.round(partials[c.id] * 100));
+        update();
+      });
+      partialLabel.appendChild(partialInput);
+
       var seg = document.createElement('div');
       seg.className = 'seg';
+      seg.setAttribute('role', 'group');
+      seg.setAttribute('aria-label', 'Score: ' + c.label);
       ['pass', 'partial', 'fail'].forEach(function (state) {
         var b = document.createElement('button');
         b.type = 'button';
         b.textContent = state[0].toUpperCase() + state.slice(1);
         if (state === 'fail') b.className = 'fail';
         b.setAttribute('aria-pressed', selection[c.id] === state ? 'true' : 'false');
+        b.setAttribute('aria-label', state + ': ' + c.label);
         b.addEventListener('click', function () {
           selection[c.id] = selection[c.id] === state ? undefined : state;
           if (!selection[c.id]) delete selection[c.id];
@@ -110,6 +159,7 @@
         seg.appendChild(b);
       });
       row.appendChild(left);
+      row.appendChild(partialLabel);
       row.appendChild(seg);
       box.appendChild(row);
     });
@@ -117,22 +167,38 @@
   }
 
   function update() {
-    var res = api.scoreRubric(current, selection);
+    var res;
+    try {
+      res = api.scoreRubric(current, selection,
+        { criticalCapPercent: capValue(), partialCredit: partials });
+    } catch (err) {
+      document.getElementById('validation').textContent = err.message;
+      return null;
+    }
     document.getElementById('score').textContent = res.percent + '%';
     document.getElementById('score-detail').textContent =
       res.earned + ' / ' + res.totalWeight + ' points · ' + res.scoredCount + ' of ' + res.totalCount + ' criteria scored' +
       (res.capped ? ' · capped from ' + res.rawPercent + '%' : '');
     document.getElementById('score-warn').textContent = res.criticalFailures.length
-      ? '⚠ Critical failure: ' + res.criticalFailures.join(', ') + ' — score capped at ' + api.CRITICAL_CAP_PERCENT + '%.'
+      ? '⚠ Critical failure: ' + res.criticalFailures.join(', ') +
+        (res.criticalCapPercent === null ? ' — cap disabled, score not capped.'
+          : ' — score capped at ' + res.criticalCapPercent + '%.')
       : '';
     document.getElementById('md').value = api.toMarkdown(res);
     return res;
   }
 
-  select.addEventListener('change', function () { selection = {}; render(); });
-  document.getElementById('reset').addEventListener('click', function () { selection = {}; render(); });
+  select.addEventListener('change', function () { selection = {}; partials = {}; render(); });
+  document.getElementById('cap').addEventListener('change', update);
+  document.getElementById('cap-off').addEventListener('change', function () {
+    document.getElementById('cap').disabled = this.checked;
+    update();
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    selection = {}; partials = {}; render();
+  });
   document.getElementById('download').addEventListener('click', function () {
-    var res = update();
+    var res = update(); if (!res) return;
     var blob = new Blob([JSON.stringify(res, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);

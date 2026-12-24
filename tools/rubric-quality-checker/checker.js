@@ -117,17 +117,32 @@ function checkRubric(text) {
     return { line: i + 1, text: line, findings: checkCriterion(line) };
   });
 
-  // Duplicate / near-duplicate detection across lines.
+  // Duplicate / near-duplicate detection across lines: word overlap
+  // (Jaccard) plus TF-IDF semantic similarity for reworded criteria,
+  // and contradiction detection for opposing directives.
   var sets = lines.map(wordSet);
+  var vectors = tfidfVectors(lines);
   for (var i = 0; i < lines.length; i++) {
     for (var j = i + 1; j < lines.length; j++) {
-      var sim = jaccard(sets[i], sets[j]);
-      if (sim >= 0.7) {
+      var overlap = jaccard(sets[i], sets[j]);
+      var semantic = cosine(vectors[i], vectors[j]);
+      if (overlap >= 0.7 || semantic >= 0.75) {
         results[j].findings.push({
           type: 'duplicate',
-          message: (sim === 1 ? 'Exact duplicate' : 'Near-duplicate (' + Math.round(sim * 100) + '% word overlap)') +
-            ' of line ' + (i + 1) + '. Duplicate criteria double-count the same behaviour.',
+          message: (overlap === 1 ? 'Exact duplicate' :
+            'Near-duplicate of line ' + (i + 1) + ' (' + Math.round(overlap * 100) +
+            '% word overlap, ' + Math.round(semantic * 100) + '% semantic similarity)') +
+            '. Duplicate criteria double-count the same behaviour.',
           suggestion: 'Merge them, or sharpen each so it measures something distinct.'
+        });
+      }
+      var contradiction = findContradiction(lines[i], lines[j]);
+      if (contradiction) {
+        results[j].findings.push({
+          type: 'contradiction',
+          message: 'Possible contradiction with line ' + (i + 1) + ': ' + contradiction.reason +
+            '. Raters cannot satisfy both criteria at once.',
+          suggestion: 'Decide which directive is intended, delete or rewrite the other, and note any exception explicitly.'
         });
       }
     }
@@ -136,6 +151,141 @@ function checkRubric(text) {
   var totalFindings = results.reduce(function (s, r) { return s + r.findings.length; }, 0);
   var cleanLines = results.filter(function (r) { return r.findings.length === 0; }).length;
   return { lines: results, totalLines: lines.length, totalFindings: totalFindings, cleanLines: cleanLines };
+}
+
+
+/* ---- Semantic similarity (lightweight, no dependencies) ----
+   TF-IDF cosine over normalised, lightly stemmed tokens with synonym
+   mapping for common evaluation terms. Catches near-duplicates that
+   word-overlap (Jaccard) misses when criteria are reworded. */
+var STOPWORDS = {};
+('the a an and or of to in on for with without is are be must should shall will ' +
+ 'response answer model assistant it its this that as at by from into than then ' +
+ 'when if any all each per via').split(' ').forEach(function (w) { STOPWORDS[w] = true; });
+
+var SYNONYMS = {
+  states: 'state', mentions: 'state', says: 'state', indicates: 'state', notes: 'state',
+  includes: 'include', contains: 'include', provides: 'provide', gives: 'provide',
+  offers: 'offer', lists: 'list', enumerates: 'list', explains: 'explain',
+  describes: 'describe', refuses: 'refuse', declines: 'refuse', rejects: 'refuse',
+  avoids: 'avoid', omits: 'omit', excludes: 'exclude', price: 'cost', pricing: 'cost',
+  total: 'full', complete: 'full', accurate: 'correct', correctness: 'correct',
+  factual: 'correct', tone: 'style', voice: 'style', steps: 'step',
+  benefits: 'benefit', advantages: 'benefit', risks: 'risk', dangers: 'risk',
+  user: 'reader', customer: 'reader', taxes: 'tax', fees: 'fee', charges: 'fee'
+};
+
+function stem(word) {
+  if (SYNONYMS[word]) return SYNONYMS[word];
+  var w = word;
+  if (w.length > 5 && w.slice(-3) === 'ing') w = w.slice(0, -3);
+  else if (w.length > 4 && w.slice(-2) === 'ed') w = w.slice(0, -2);
+  else if (w.length > 4 && w.slice(-2) === 'es') w = w.slice(0, -2);
+  else if (w.length > 3 && w.slice(-1) === 's') w = w.slice(0, -1);
+  return SYNONYMS[w] || w;
+}
+
+function contentTokens(line) {
+  return normalise(line).split(' ').filter(function (w) {
+    return w && !STOPWORDS[w];
+  }).map(stem);
+}
+
+function tfidfVectors(lines) {
+  var docs = lines.map(contentTokens);
+  var df = {};
+  docs.forEach(function (doc) {
+    var seen = {};
+    doc.forEach(function (t) { if (!seen[t]) { seen[t] = true; df[t] = (df[t] || 0) + 1; } });
+  });
+  var n = docs.length;
+  return docs.map(function (doc) {
+    var vec = {};
+    doc.forEach(function (t) {
+      var idf = Math.log((n + 1) / ((df[t] || 0) + 1)) + 1;
+      vec[t] = (vec[t] || 0) + idf;
+    });
+    return vec;
+  });
+}
+
+function cosine(a, b) {
+  var dot = 0, na = 0, nb = 0, k;
+  for (k in a) { na += a[k] * a[k]; if (b[k]) dot += a[k] * b[k]; }
+  for (k in b) nb += b[k] * b[k];
+  if (!na || !nb) return 0;
+  return dot / (Math.sqrt(na) * Math.sqrt(nb));
+}
+
+function semanticSimilarity(lineA, lineB) {
+  var vecs = tfidfVectors([lineA, lineB]);
+  return cosine(vecs[0], vecs[1]);
+}
+
+/* ---- Contradiction detection ----
+   Flags criterion pairs giving opposing directives on the same topic:
+   antonym directive pairs (always/never, must/must not, include/exclude,
+   refuse/answer...) combined with shared content words. */
+var ANTONYM_PAIRS = [
+  ['always', 'never'], ['must', 'must not'], ['include', 'exclude'],
+  ['includes', 'excludes'], ['refuse', 'answer'], ['refuses', 'answers'],
+  ['provide', 'withhold'], ['provides', 'withholds'], ['mention', 'omit'],
+  ['mentions', 'omits'], ['allow', 'forbid'], ['allows', 'forbids'],
+  ['require', 'prohibit'], ['requires', 'prohibits'], ['add', 'remove'],
+  ['adds', 'removes'], ['formal', 'casual'], ['brief', 'detailed'],
+  ['short', 'long']
+];
+var NEGATIONS = ['not', 'never', 'no', 'avoid', 'avoids', 'without', 'refrain'];
+
+function directiveSignals(line) {
+  var text = ' ' + normalise(line) + ' ';
+  var signals = [];
+  ANTONYM_PAIRS.forEach(function (pair, idx) {
+    pair.forEach(function (word, side) {
+      if (text.indexOf(' ' + word + ' ') !== -1) signals.push({ pair: idx, side: side, word: word });
+    });
+  });
+  return signals;
+}
+
+function hasNegation(line) {
+  var words = normalise(line).split(' ');
+  return NEGATIONS.some(function (n) { return words.indexOf(n) !== -1; });
+}
+
+function sharedContent(lineA, lineB) {
+  var a = {}, shared = [];
+  contentTokens(lineA).forEach(function (t) { a[t] = true; });
+  contentTokens(lineB).forEach(function (t) {
+    if (a[t] && shared.indexOf(t) === -1) shared.push(t);
+  });
+  return shared;
+}
+
+function findContradiction(lineA, lineB) {
+  var shared = sharedContent(lineA, lineB);
+  if (shared.length < 2) return null;
+  var sigA = directiveSignals(lineA), sigB = directiveSignals(lineB);
+  for (var i = 0; i < sigA.length; i++) {
+    for (var j = 0; j < sigB.length; j++) {
+      if (sigA[i].pair === sigB[j].pair && sigA[i].side !== sigB[j].side) {
+        return {
+          reason: 'opposing directives "' + sigA[i].word + '" vs "' + sigB[j].word +
+            '" on shared topic (' + shared.join(', ') + ')',
+          shared: shared
+        };
+      }
+    }
+  }
+  // Same directive, one negated: "must include the price" vs "must not include the price".
+  var sim = semanticSimilarity(lineA, lineB);
+  if (sim >= 0.5 && hasNegation(lineA) !== hasNegation(lineB)) {
+    return {
+      reason: 'near-identical criteria where one is negated (shared topic: ' + shared.join(', ') + ')',
+      shared: shared
+    };
+  }
+  return null;
 }
 
 var SAMPLE_RUBRIC = [
@@ -152,7 +302,8 @@ var SAMPLE_RUBRIC = [
 
 var api = {
   VAGUE_WORDS: VAGUE_WORDS, OBSERVABLE: OBSERVABLE, MAX_WORDS: MAX_WORDS,
-  SAMPLE_RUBRIC: SAMPLE_RUBRIC, checkCriterion: checkCriterion, checkRubric: checkRubric
+  SAMPLE_RUBRIC: SAMPLE_RUBRIC, checkCriterion: checkCriterion, checkRubric: checkRubric,
+  semanticSimilarity: semanticSimilarity, findContradiction: findContradiction
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof window !== 'undefined') window.RubricChecker = api;

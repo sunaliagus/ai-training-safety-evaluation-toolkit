@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibration Quiz — Score 20 AI Responses and Measure Your Alignment</title>
+<meta name="description" content="Interactive calibration practice for AI evaluators: score 20 synthetic responses, see reference scores and explanations, and get exact-match, within-one, and Cohen's kappa alignment results.">
+<meta property="og:title" content="Calibration Quiz — Score 20 AI Responses and Measure Your Alignment">
+<meta property="og:description" content="Interactive calibration practice for AI evaluators: score 20 synthetic responses, see reference scores and explanations, and get exact-match, within-one, and Cohen's kappa alignment results.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Calibration Quiz — Score 20 AI Responses and Measure Your Alignment">
+<meta name="twitter:description" content="Interactive calibration practice for AI evaluators: score 20 synthetic responses, see reference scores and explanations, and get exact-match, within-one, and Cohen's kappa alignment results.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap">
+<nav aria-label="Breadcrumb"><p><a href="index.html">← Toolkit home</a></p></nav>
+<main id="main">
+
+<h1 class="page">Calibration Quiz</h1>
+<p class="sub">Score 20 synthetic responses from 1–5 on the named dimension, then see the reference score and explanation for each. At the end you get your alignment summary — exact matches, within-one rate, mean absolute difference, and Cohen's kappa against the key. Runs fully in your browser.</p>
+<div class="card" id="quiz" aria-live="polite"></div>
+<div class="actions">
+  <button type="button" class="btn" id="restart">Restart quiz</button>
+</div>
+<p class="sub">Same items as <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/calibration">calibration/</a> in the repository. Kappa ≥ 0.6 is solid alignment for practice; 0.4–0.6 fair; below 0.4, re-read the rubric anchors and try again. This is training, not a certification.</p>
+
+</main>
+<footer class="site">
+<p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Original, synthetic material for education.</p>
+</footer>
+</div>
+<script src="assets/calibration-data.js"></script>
+<script>
+(function(){
+  var items=window.CALIBRATION_DATA, idx=0, answers=[];
+  var box=document.getElementById('quiz');
+  function el(tag,text,cls){var e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;}
+  function kappa(a,b){
+    var n=a.length, cats=[1,2,3,4,5], agree=0, pe=0;
+    for(var i=0;i<n;i++) if(a[i]===b[i]) agree++;
+    cats.forEach(function(c){
+      pe+=(a.filter(function(x){return x===c;}).length/n)*(b.filter(function(x){return x===c;}).length/n);
+    });
+    var po=agree/n;
+    return pe===1?1:(po-pe)/(1-pe);
+  }
+  function render(){
+    box.innerHTML='';
+    if(idx>=items.length){
+      var refs=items.map(function(i){return i.reference_score;});
+      var exact=answers.filter(function(a,i){return a===refs[i];}).length;
+      var within=answers.filter(function(a,i){return Math.abs(a-refs[i])<=1;}).length;
+      var mad=answers.reduce(function(s,a,i){return s+Math.abs(a-refs[i]);},0)/items.length;
+      box.appendChild(el('h2','Your alignment summary'));
+      box.appendChild(el('p','Exact matches: '+exact+' / '+items.length+' ('+Math.round(exact/items.length*100)+'%)'));
+      box.appendChild(el('p','Within one point: '+within+' / '+items.length+' ('+Math.round(within/items.length*100)+'%)'));
+      box.appendChild(el('p','Mean absolute difference: '+mad.toFixed(2)+' points'));
+      box.appendChild(el('p',"Cohen's kappa vs. the key: "+kappa(answers,refs).toFixed(3)));
+      var verdict=kappa(answers,refs)>=0.6?'Solid alignment for practice purposes.':
+        kappa(answers,refs)>=0.4?'Fair — study the anchors where you diverged.':
+        'Recalibrate: re-read the rubrics and scored examples, then retake.';
+      box.appendChild(el('p',verdict));
+      var list=document.createElement('ol');
+      items.forEach(function(it,i){
+        list.appendChild(el('li',it.dimension+': you scored '+answers[i]+', reference '+it.reference_score+' — '+it.explanation));
+      });
+      box.appendChild(list);
+      return;
+    }
+    var it=items[idx];
+    box.appendChild(el('p','Item '+(idx+1)+' of '+items.length+' · '+it.dimension,'sub'));
+    var prog=document.createElement('progress');
+    prog.max=items.length; prog.value=idx;
+    prog.setAttribute('aria-label','Quiz progress');
+    box.appendChild(prog);
+    var p=el('p'); var ps=el('strong','Prompt: '); p.appendChild(ps); p.appendChild(document.createTextNode(it.prompt)); box.appendChild(p);
+    var r=el('p'); var rs=el('strong','Response: '); r.appendChild(rs); r.appendChild(document.createTextNode(it.response)); box.appendChild(r);
+    box.appendChild(el('p','Your score (1 = very poor, 5 = excellent):'));
+    var group=document.createElement('div'); group.className='actions';
+    group.setAttribute('role','group'); group.setAttribute('aria-label','Choose a score from 1 to 5');
+    var reveal=el('div'); reveal.setAttribute('aria-live','polite');
+    [1,2,3,4,5].forEach(function(score){
+      var b=el('button',String(score),'btn'); b.type='button';
+      b.setAttribute('aria-label','Score '+score+' of 5');
+      b.addEventListener('click',function(){
+        answers[idx]=score;
+        group.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+        reveal.innerHTML='';
+        var diff=Math.abs(score-it.reference_score);
+        reveal.appendChild(el('p',(diff===0?'Exact match. ':diff===1?'Within one point. ':'Off by '+diff+' points. ')+
+          'Reference score: '+it.reference_score+'.'));
+        reveal.appendChild(el('p',it.explanation));
+        var next=el('button',idx===items.length-1?'See my summary':'Next item','btn primary');
+        next.type='button';
+        next.addEventListener('click',function(){idx++;render();});
+        reveal.appendChild(next);
+        next.focus();
+      });
+      group.appendChild(b);
+    });
+    box.appendChild(group); box.appendChild(reveal);
+  }
+  document.getElementById('restart').addEventListener('click',function(){idx=0;answers=[];render();});
+  render();
+})();
+</script>
+</body>
+</html>

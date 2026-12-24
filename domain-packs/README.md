@@ -14,4 +14,6 @@ Each pack contains:
 - `examples.md` — scored synthetic examples with justifications, including at least one that fails a critical criterion.
 
 ## Contributing a pack
-Original/synthetic material only — no employer, client, or platform content, no real brand data, no real assessment items. Good candidates: biology & life science, finance, customer service, education, e-commerce. Follow the [Sales & Marketing pack](sales-and-marketing/README.md) structure and see [CONTRIBUTING.md](../CONTRIBUTING.md).
+Original/synthetic material only — no employer, client, or platform content, no real brand data, no real assessment items. Good candidates: biology & life science, finance, customer service, education, e-commerce.
+
+Start with the step-by-step [contribution guide](CONTRIBUTING-A-PACK.md) and copy the [`_template/`](_template/README.md) skeleton. Note: underscore-prefixed template directories are excluded from dataset validation (`scripts/validate.mjs`) and from the Test-Set Browser data, so template items never appear as real prompts. See also [CONTRIBUTING.md](../CONTRIBUTING.md).

@@ -3,46 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rubric Quality Checker — AI Training, Safety &amp; Evaluation Toolkit</title>
-<meta name="description" content="Paste rubric criteria and get flags for vague wording, stacked criteria, missing observable evidence, duplicates, and overly long criteria. Runs offline in your browser.">
+<title>Rubric Quality Checker — AI Training, Safety & Evaluation Toolkit</title>
+<meta name="description" content="Paste rubric criteria and get flags for vague wording, stacked criteria, missing observable evidence, semantic near-duplicates, and contradictions. Runs offline in your browser.">
+<meta property="og:title" content="Rubric Quality Checker — AI Training, Safety & Evaluation Toolkit">
+<meta property="og:description" content="Paste rubric criteria and get flags for vague wording, stacked criteria, missing observable evidence, semantic near-duplicates, and contradictions. Runs offline in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/rubric-quality-checker/index.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rubric Quality Checker — AI Training, Safety & Evaluation Toolkit">
+<meta name="twitter:description" content="Paste rubric criteria and get flags for vague wording, stacked criteria, missing observable evidence, semantic near-duplicates, and contradictions. Runs offline in your browser.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/rubric-quality-checker/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
 <style>
-  :root{--ink:#1c2430;--muted:#5a6577;--accent:#1e5a54;--bg:#fdfaf5;--card:#fff;--line:#e8e0d2;--bad:#a4262c;--ok:#1e5a54}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
-  .wrap{max-width:820px;margin:0 auto;padding:32px 20px 64px}
-  h1{font-size:1.9rem;margin:.2em 0}
-  .sub{color:var(--muted)}
-  textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fff}
-  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-  .actions button{padding:10px 20px;border-radius:999px;border:2px solid var(--accent);background:#fff;color:var(--accent);font-weight:700;cursor:pointer}
-  .actions button.primary{background:var(--accent);color:#fff}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+
+  textarea{min-height:200px}
+  .card{margin:12px 0}
   .card.clean{border-left:6px solid var(--ok)}
   .card.flagged{border-left:6px solid var(--bad)}
   .crit{font-weight:700}
   .finding{margin:8px 0 0}
   .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--bad);border:1px solid var(--bad);border-radius:999px;padding:1px 9px;margin-right:8px}
   .suggestion{color:var(--muted)}
-  a{color:var(--accent)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <p><a href="../../index.html">← Toolkit home</a></p>
-  <h1>Rubric Quality Checker</h1>
-  <p class="sub">Paste rubric criteria, <strong>one per line</strong>. The checker flags vague wording ("good", "appropriate"…), stacked criteria joined by "and", criteria with no observable evidence, duplicates, and overly long criteria — with a fix suggestion for each. It runs entirely in your browser, offline; nothing is uploaded.</p>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap narrow">
+<nav aria-label="Breadcrumb"><p><a href="../../index.html">← Toolkit home</a></p></nav>
+<main id="main">
+  <h1 class="page">Rubric Quality Checker</h1>
+  <p class="sub">Paste rubric criteria, <strong>one per line</strong>. The checker flags vague wording ("good", "appropriate"…), stacked criteria joined by "and", criteria with no observable evidence, duplicates and reworded near-duplicates (semantic similarity), contradictions between criteria ("always refuse" vs "never refuse"), and overly long criteria — with a fix suggestion for each. It runs entirely in your browser, offline; nothing is uploaded.</p>
 
   <label for="input"><strong>Rubric criteria</strong></label>
   <textarea id="input" placeholder="One criterion per line, e.g.&#10;States the total price including taxes and fees&#10;The response is good and helpful"></textarea>
   <div class="actions">
-    <button id="check" class="primary" type="button">Check rubric</button>
-    <button id="sample" type="button">Load sample with known issues</button>
-    <button id="clear" type="button">Clear</button>
+    <button id="check" class="btn primary" type="button">Check rubric</button>
+    <button id="sample" class="btn" type="button">Load sample with known issues</button>
+    <button id="clear" class="btn" type="button">Clear</button>
   </div>
   <p class="sub" id="summary" aria-live="polite"></p>
   <div id="results"></div>
 
   <p class="sub">Heuristics, not verdicts: a flag means "a rater could interpret this two ways" — you decide. Learn the craft in the <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/rubrics">rubric library</a>. Never paste confidential project rubrics into any tool; practise with your own or synthetic criteria.</p>
+
+</main>
+<footer class="site"><p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Runs offline in your browser — nothing is uploaded.</p></footer>
 </div>
 <script src="checker.js"></script>
 <script>

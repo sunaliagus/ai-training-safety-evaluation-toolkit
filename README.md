@@ -19,13 +19,16 @@ Rubrics with real anchors. Synthetic test sets you can practise on. Working brow
 |---|---|
 | [rubrics/](rubrics/README.md) | 12 ready-to-use 1–5 rubrics: instruction following, factuality, safety & refusal quality, helpfulness, tone, summarization, translation, reasoning, coding, A/B preference ranking, multimodal, agent & tool use |
 | [test-sets/](test-sets/README.md) | 105 synthetic JSONL prompts: hallucination, jailbreak/prompt injection, bias, privacy, over-refusal, ambiguity, multi-turn consistency |
+| [Test-Set Browser](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/test-sets.html) | Explore all 155 prompts (core + language + domain packs) in the browser: filter by source/category/difficulty/language, search, copy any prompt |
+| [Calibration Quiz](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html) | Interactive 20-item calibration practice with instant reference scores, explanations, and an alignment summary (exact-match, within-one, Cohen's kappa) |
+| [Interactive Glossary](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/glossary.html) | 45 terms with instant search and training/evaluation/safety/QA filters |
 | [GETTING-STARTED.md](GETTING-STARTED.md) | Step-by-step beginner guide: the three jobs explained, timed learning path, first hour / first week plans |
 | [docs/faq.md](docs/faq.md) | Beginner FAQ: training vs. evaluation vs. safety, skills, coding, confidentiality basics |
 | [tools/agreement-calculator/](tools/agreement-calculator/README.md) | Browser + CLI tool: percent agreement, Cohen's kappa, Fleiss' kappa, distribution checks, disagreement lists |
-| [tools/rubric-scorer/](tools/rubric-scorer/README.md) | Interactive weighted-rubric scorer (browser, offline): 4 rubrics, partial credit, critical-failure caps, JSON/markdown export |
-| [tools/rubric-quality-checker/](tools/rubric-quality-checker/README.md) | Paste criteria, get flags for vague wording, stacked criteria, missing observable evidence, duplicates, overlong criteria |
+| [tools/rubric-scorer/](tools/rubric-scorer/README.md) | Interactive weighted-rubric scorer (browser, offline): 4 rubrics, per-criterion partial credit, configurable critical-failure cap, schema validation, JSON/markdown export |
+| [tools/rubric-quality-checker/](tools/rubric-quality-checker/README.md) | Paste criteria, get flags for vague wording, stacked criteria, missing observable evidence, semantic near-duplicates, contradictions, overlong criteria |
 | [tools/dataset-tools/](tools/dataset-tools/README.md) | CLI dataset validator + CSV↔JSONL converter: duplicate/empty-field checks, line-numbered errors, summary stats |
-| [domain-packs/](domain-packs/README.md) | Domain evaluation packs — first pack: [Sales & Marketing](domain-packs/sales-and-marketing/README.md) (weighted rubric, 20 test prompts, scored examples) |
+| [domain-packs/](domain-packs/README.md) | Domain evaluation packs — first pack: [Sales & Marketing](domain-packs/sales-and-marketing/README.md) (weighted rubric, 20 test prompts, scored examples); [contribution guide](domain-packs/CONTRIBUTING-A-PACK.md) + template for new packs |
 | [guidelines/](guidelines/README.md) | Justifications, ambiguous cases, calibration, consistency, escalation, ethics & confidentiality, pre-submit checklist, rater wellbeing |
 | [templates/](templates/README.md) | Model evaluation report, safety findings summary, annotation QA audit, training-team feedback |
 | [career/](career/README.md) | Skill map, reading project descriptions, generic assessment/interview prep, NDA-safe public portfolio |
@@ -35,13 +38,13 @@ Rubrics with real anchors. Synthetic test sets you can practise on. Working brow
 | [examples/](examples/README.md) | Scored synthetic examples; weak vs. strong justifications |
 | [calibration/](calibration/README.md) | 20 practice items + answer key for self-testing alignment |
 | [cheat-sheets/](cheat-sheets/README.md) | One-page pre-submit checklist, refuse-or-answer tree, score-scale reference |
-| [glossary.md](glossary.md) | 45 industry terms in plain English |
+| [glossary.md](glossary.md) | 45 industry terms in plain English, grouped by category (generated from [data/glossary.json](data/glossary.json); also an [interactive glossary](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/glossary.html)) |
 
 ## Quick start
 1. **New to evaluation?** Follow [GETTING-STARTED.md](GETTING-STARTED.md) step by step.
-2. **Preparing for project work?** Score the [calibration exercises](calibration/README.md) and measure your agreement with the key using the [calculator](tools/agreement-calculator/README.md).
+2. **Preparing for project work?** Take the [Calibration Quiz](https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/calibration.html) (or score the [calibration exercises](calibration/README.md)) and measure your agreement with the key using the [calculator](tools/agreement-calculator/README.md).
 3. **Running QA?** Start with the [annotation quality audit template](templates/annotation-quality-audit.md), the [Rubric Quality Checker](tools/rubric-quality-checker/README.md), and the calculator's distribution checks.
-4. **Validating datasets:** `node scripts/validate.mjs` · **Tool tests:** `node --test tools/agreement-calculator/agreement.test.js tools/rubric-scorer/rubric-scorer.test.js tools/rubric-quality-checker/checker.test.js tools/dataset-tools/dataset-tools.test.mjs`
+4. **Validating datasets:** `node scripts/validate.mjs` · **Generated-data freshness:** `node scripts/build-glossary.mjs --check && node scripts/build-testset-data.mjs --check && node scripts/build-calibration-data.mjs --check` · **Tool tests:** `node --test tools/agreement-calculator/agreement.test.js tools/rubric-scorer/rubric-scorer.test.js tools/rubric-quality-checker/checker.test.js tools/dataset-tools/dataset-tools.test.mjs`
 
 ## Originality & confidentiality statement
 Everything in this repository is **original and synthetic, created for education**. It contains **no material from any employer, client, or AI training platform**: no internal rubrics, no project data, no real assessment questions, no model outputs from confidential work. Company and platform names are deliberately not used; references are to "AI training platforms" generically. Safety test prompts are publication-safe — they test refusal behaviour without providing instructions that facilitate wrongdoing. If you contribute, the same rules apply: see [CONTRIBUTING.md](CONTRIBUTING.md).

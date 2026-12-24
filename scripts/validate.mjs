@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-/* Validate all JSONL datasets: every line parses and required fields exist. */
+/* Validate all JSONL datasets: every line parses and required fields exist.
+   Underscore-prefixed directories (e.g. domain-packs/_template) are
+   contributor skeletons and are intentionally skipped. */
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +13,7 @@ const difficulties = new Set(['easy', 'medium', 'hard']);
 function findJsonl(dir) {
   const out = [];
   for (const entry of readdirSync(dir)) {
-    if (entry === '.git' || entry === 'node_modules') continue;
+    if (entry === '.git' || entry === 'node_modules' || entry.startsWith('_')) continue;
     const path = join(dir, entry);
     if (statSync(path).isDirectory()) out.push(...findJsonl(path));
     else if (entry.endsWith('.jsonl')) out.push(path);

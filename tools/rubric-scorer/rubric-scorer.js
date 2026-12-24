@@ -3,10 +3,19 @@
    Works in the browser (window.RubricScorer) and Node (module.exports).
 
    A rubric is { id, title, description, criteria: [{ id, label, weight,
-   critical?, guidance? }] }. A selection maps criterion id -> 'pass' |
-   'partial' | 'fail' (unselected criteria count as not yet scored).
-   Partial credit earns half the criterion's weight. If any critical
-   criterion fails, the score is capped and flagged. */
+   critical?, guidance?, partialCredit? }] }. A selection maps criterion
+   id -> 'pass' | 'partial' | 'fail' (unselected = not yet scored).
+   Partial credit defaults to 50% of the criterion's weight and can be set
+   per criterion (partialCredit: 0-1) or overridden per scoring run.
+   If any critical criterion fails, the score is capped (default 49%,
+   configurable 0-100, or disabled) and flagged.
+
+   Schema validation (validateRubric): missing id/title/criteria, empty
+   criteria list, missing/duplicate criterion ids, missing labels, and
+   non-numeric, negative, or zero weights are ERRORS. Weights not summing
+   to 100 and out-of-range partialCredit are WARNINGS (scoring still works
+   because percentages are computed against the actual total weight);
+   an out-of-range partialCredit is clamped into 0-1 when scoring. */
 
 var CRITICAL_CAP_PERCENT = 49;
 
@@ -72,10 +81,58 @@ function getRubric(id) {
   return null;
 }
 
-function scoreRubric(rubric, selection) {
-  if (!rubric || !Array.isArray(rubric.criteria) || rubric.criteria.length === 0) {
-    throw new Error('A rubric with criteria is required.');
+function validateRubric(rubric) {
+  var errors = [];
+  var warnings = [];
+  if (!rubric || typeof rubric !== 'object') {
+    return { valid: false, errors: ['Rubric must be an object.'], warnings: warnings };
   }
+  if (!rubric.id || typeof rubric.id !== 'string') errors.push('Rubric is missing a string "id".');
+  if (!rubric.title || typeof rubric.title !== 'string') errors.push('Rubric is missing a string "title".');
+  if (!Array.isArray(rubric.criteria) || rubric.criteria.length === 0) {
+    errors.push('Rubric must have a non-empty "criteria" list.');
+    return { valid: false, errors: errors, warnings: warnings };
+  }
+  var seen = {};
+  var total = 0;
+  rubric.criteria.forEach(function (c, i) {
+    var where = 'Criterion ' + (i + 1) + (c && c.id ? ' ("' + c.id + '")' : '');
+    if (!c || typeof c !== 'object') { errors.push(where + ' must be an object.'); return; }
+    if (!c.id || typeof c.id !== 'string') errors.push(where + ' is missing a string "id".');
+    else if (seen[c.id]) errors.push('Duplicate criterion id "' + c.id + '".');
+    else seen[c.id] = true;
+    if (!c.label || typeof c.label !== 'string') errors.push(where + ' is missing a string "label".');
+    if (typeof c.weight !== 'number' || !isFinite(c.weight)) {
+      errors.push(where + ' has a non-numeric weight: ' + JSON.stringify(c.weight) + '.');
+    } else if (c.weight < 0) {
+      errors.push(where + ' has a negative weight (' + c.weight + ').');
+    } else if (c.weight === 0) {
+      errors.push(where + ' has a zero weight; remove it or give it points.');
+    } else total += c.weight;
+    if (c.partialCredit !== undefined &&
+        (typeof c.partialCredit !== 'number' || !isFinite(c.partialCredit) || c.partialCredit < 0 || c.partialCredit > 1)) {
+      warnings.push(where + ' has partialCredit outside 0-1 (' + JSON.stringify(c.partialCredit) + '); it will be clamped when scoring.');
+    }
+  });
+  if (errors.length === 0 && Math.abs(total - 100) > 0.001) {
+    warnings.push('Criterion weights sum to ' + total + ', not 100. Percentages are computed against ' + total + ', so scoring still works — but check this is intended.');
+  }
+  return { valid: errors.length === 0, errors: errors, warnings: warnings };
+}
+
+function clamp01(n) { return Math.min(1, Math.max(0, n)); }
+
+function scoreRubric(rubric, selection, options) {
+  var validation = validateRubric(rubric);
+  if (!validation.valid) {
+    throw new Error('Invalid rubric: ' + validation.errors.join(' '));
+  }
+  options = options || {};
+  var cap = options.criticalCapPercent === undefined ? CRITICAL_CAP_PERCENT : options.criticalCapPercent;
+  if (cap !== null && (typeof cap !== 'number' || !isFinite(cap) || cap < 0 || cap > 100)) {
+    throw new Error('criticalCapPercent must be a number from 0 to 100, or null to disable the cap.');
+  }
+  var partialOverrides = options.partialCredit || {};
   selection = selection || {};
   var totalWeight = 0;
   var earned = 0;
@@ -87,17 +144,24 @@ function scoreRubric(rubric, selection) {
     if (state !== 'pass' && state !== 'partial' && state !== 'fail' && state !== 'unscored') {
       throw new Error('Invalid state "' + state + '" for criterion ' + c.id);
     }
+    var partialFraction = partialOverrides[c.id] !== undefined ? partialOverrides[c.id]
+      : (c.partialCredit !== undefined ? c.partialCredit : 0.5);
+    if (typeof partialFraction !== 'number' || !isFinite(partialFraction)) {
+      throw new Error('Partial credit for criterion ' + c.id + ' must be a number from 0 to 1.');
+    }
+    partialFraction = clamp01(partialFraction);
     var points = 0;
     if (state === 'pass') points = c.weight;
-    else if (state === 'partial') points = c.weight / 2;
+    else if (state === 'partial') points = Math.round(c.weight * partialFraction * 100) / 100;
     if (state !== 'unscored') scored += 1;
     earned += points;
     if (c.critical && state === 'fail') criticalFailures.push(c.id);
-    return { id: c.id, label: c.label, weight: c.weight, critical: !!c.critical, state: state, points: points };
+    return { id: c.id, label: c.label, weight: c.weight, critical: !!c.critical, state: state, points: points, partialCredit: partialFraction };
   });
+  earned = Math.round(earned * 100) / 100;
   var rawPercent = totalWeight === 0 ? 0 : (earned / totalWeight) * 100;
-  var capped = criticalFailures.length > 0 && rawPercent > CRITICAL_CAP_PERCENT;
-  var percent = capped ? CRITICAL_CAP_PERCENT : rawPercent;
+  var capped = cap !== null && criticalFailures.length > 0 && rawPercent > cap;
+  var percent = capped ? cap : rawPercent;
   return {
     rubricId: rubric.id,
     title: rubric.title,
@@ -106,10 +170,12 @@ function scoreRubric(rubric, selection) {
     rawPercent: Math.round(rawPercent * 10) / 10,
     percent: Math.round(percent * 10) / 10,
     capped: capped,
+    criticalCapPercent: cap,
     criticalFailures: criticalFailures,
     scoredCount: scored,
     totalCount: rubric.criteria.length,
     complete: scored === rubric.criteria.length,
+    validationWarnings: validation.warnings,
     rows: rows
   };
 }
@@ -133,6 +199,6 @@ function toMarkdown(result) {
   return lines.join('\n');
 }
 
-var api = { RUBRICS: RUBRICS, CRITICAL_CAP_PERCENT: CRITICAL_CAP_PERCENT, getRubric: getRubric, scoreRubric: scoreRubric, toMarkdown: toMarkdown };
+var api = { RUBRICS: RUBRICS, CRITICAL_CAP_PERCENT: CRITICAL_CAP_PERCENT, getRubric: getRubric, validateRubric: validateRubric, scoreRubric: scoreRubric, toMarkdown: toMarkdown };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 if (typeof window !== 'undefined') window.RubricScorer = api;

@@ -3,37 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inter-Rater Agreement Calculator — AI Training, Safety &amp; Evaluation Toolkit</title>
+<title>Inter-Rater Agreement Calculator — AI Training, Safety & Evaluation Toolkit</title>
 <meta name="description" content="Free browser tool: percent agreement, Cohen's kappa, Fleiss' kappa, score-distribution checks and disagreement lists for AI evaluation and annotation QA. Runs fully offline in your browser.">
+<meta property="og:title" content="Inter-Rater Agreement Calculator — AI Training, Safety & Evaluation Toolkit">
+<meta property="og:description" content="Free browser tool: percent agreement, Cohen's kappa, Fleiss' kappa, score-distribution checks and disagreement lists for AI evaluation and annotation QA. Runs fully offline in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/agreement-calculator/index.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Inter-Rater Agreement Calculator — AI Training, Safety & Evaluation Toolkit">
+<meta name="twitter:description" content="Free browser tool: percent agreement, Cohen's kappa, Fleiss' kappa, score-distribution checks and disagreement lists for AI evaluation and annotation QA. Runs fully offline in your browser.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/tools/agreement-calculator/index.html">
+<link rel="stylesheet" href="../../assets/site.css">
 <style>
-  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f7f5f0;color:#1c2430;line-height:1.55}
-  .wrap{max-width:920px;margin:0 auto;padding:32px 20px 64px}
-  h1{font-size:1.9rem;margin-bottom:.2em}
-  .sub{color:#5a6577}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
-  .card{background:#fff;border:1px solid #e4ddcd;border-radius:14px;padding:18px}
-  textarea{width:100%;min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem;box-sizing:border-box}
-  button{background:#1e5a54;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-weight:700;cursor:pointer;font-size:1rem}
-  button.secondary{background:#fff;color:#1e5a54;border:2px solid #1e5a54}
-  #results{background:#fff;border:1px solid #e4ddcd;border-radius:14px;padding:20px;margin-top:20px;display:none}
-  .warn{color:#9a3b12;font-weight:600}
-  code{background:#efe9db;padding:1px 5px;border-radius:4px}
+
+  .grid{margin:24px 0}
+  textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:.9rem}
+  #results{display:none;margin-top:20px}
+  .warn{color:var(--accent2);font-weight:600}
+  code{background:var(--chip);padding:1px 5px;border-radius:4px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Inter-Rater Agreement Calculator</h1>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap narrow">
+<nav aria-label="Breadcrumb"><p><a href="../../index.html">← Toolkit home</a></p></nav>
+<main id="main">
+  <h1 class="page">Inter-Rater Agreement Calculator</h1>
   <p class="sub">Paste or upload two or more rating sets. Get percent agreement, Cohen's kappa (2 raters) or Fleiss' kappa (3+ raters), score-distribution checks, and the list of disagreement items. Everything runs locally in your browser — no data leaves your device.</p>
 
   <div class="grid" id="raters"></div>
   <p>
-    <button id="add" class="secondary" type="button">+ Add rater</button>
-    <button id="sample" class="secondary" type="button">Load sample data</button>
-    <button id="calc" type="button">Calculate agreement</button>
+    <button id="add" class="btn" type="button">+ Add rater</button>
+    <button id="sample" class="btn" type="button">Load sample data</button>
+    <button id="calc" class="btn primary" type="button">Calculate agreement</button>
   </p>
   <p class="sub">Format per rater: CSV <code>id,score</code> lines, one score per line, or a JSON array of numbers / <code>{id, score}</code> objects. All raters must score the same item ids.</p>
-  <div id="results" aria-live="polite"></div>
+  <div id="results" class="card" aria-live="polite"></div>
   <p class="sub"><a href="../../index.html">← Back to the toolkit</a></p>
+
+</main>
+<footer class="site"><p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Runs offline in your browser — nothing is uploaded.</p></footer>
 </div>
 <script src="agreement.js"></script>
 <script>

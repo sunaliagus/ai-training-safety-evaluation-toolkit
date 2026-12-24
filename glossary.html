@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Glossary — AI Training, Safety & Evaluation Toolkit</title>
+<meta name="description" content="Searchable plain-English glossary of 45 AI training, safety, evaluation, and QA terms: RLHF, rubric, calibration, kappa, hallucination, jailbreak and more.">
+<meta property="og:title" content="Interactive Glossary — AI Training, Safety & Evaluation Toolkit">
+<meta property="og:description" content="Searchable plain-English glossary of 45 AI training, safety, evaluation, and QA terms: RLHF, rubric, calibration, kappa, hallucination, jailbreak and more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/glossary.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Interactive Glossary — AI Training, Safety & Evaluation Toolkit">
+<meta name="twitter:description" content="Searchable plain-English glossary of 45 AI training, safety, evaluation, and QA terms: RLHF, rubric, calibration, kappa, hallucination, jailbreak and more.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/glossary.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap">
+<nav aria-label="Breadcrumb"><p><a href="index.html">← Toolkit home</a></p></nav>
+<main id="main">
+
+<h1 class="page">Interactive Glossary</h1>
+<p class="sub">45 AI training, safety, evaluation, and QA terms in plain English. Search instantly, or filter by category. New here? Pair this with the <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/GETTING-STARTED.md">beginner guide</a>.</p>
+<div class="actions" role="group" aria-label="Filter glossary by category" id="filters">
+  <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">All terms</button>
+  <button type="button" class="filter-btn" data-cat="training" aria-pressed="false">Training</button>
+  <button type="button" class="filter-btn" data-cat="evaluation" aria-pressed="false">Evaluation</button>
+  <button type="button" class="filter-btn" data-cat="safety" aria-pressed="false">Safety</button>
+  <button type="button" class="filter-btn" data-cat="qa" aria-pressed="false">Quality assurance</button>
+</div>
+<label for="search"><strong>Search terms</strong></label>
+<input class="search" id="search" type="search" placeholder="e.g. kappa, rubric, jailbreak…" autocomplete="off">
+<p class="sub" id="count" aria-live="polite"></p>
+<div class="grid" id="results"></div>
+<p class="sub">Prefer a table? The same terms live in <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/blob/main/glossary.md">glossary.md</a> — both are generated from one source file, so they never disagree.</p>
+
+</main>
+<footer class="site">
+<p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Original, synthetic material for education.</p>
+</footer>
+</div>
+<script src="assets/glossary-data.js"></script>
+<script>
+(function(){
+  var labels={training:'Training',evaluation:'Evaluation',safety:'Safety',qa:'Quality assurance'};
+  var cat='all', query='';
+  var results=document.getElementById('results'), count=document.getElementById('count');
+  function render(){
+    var list=window.GLOSSARY_DATA.filter(function(t){
+      return (cat==='all'||t.category===cat) &&
+        (!query || (t.term+' '+t.definition).toLowerCase().indexOf(query)!==-1);
+    });
+    results.innerHTML='';
+    list.forEach(function(t){
+      var card=document.createElement('article'); card.className='card';
+      var h=document.createElement('h3'); h.textContent=t.term;
+      var chip=document.createElement('span'); chip.className='chip'; chip.textContent=labels[t.category];
+      var p=document.createElement('p'); p.textContent=t.definition;
+      card.appendChild(h); card.appendChild(chip); card.appendChild(p);
+      results.appendChild(card);
+    });
+    count.textContent=list.length+' of '+window.GLOSSARY_DATA.length+' terms shown.';
+    if(!list.length) results.innerHTML='<p class="sub">No terms match — try a shorter search.</p>';
+  }
+  document.getElementById('filters').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-cat]'); if(!b) return;
+    cat=b.getAttribute('data-cat');
+    this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    render();
+  });
+  document.getElementById('search').addEventListener('input',function(){query=this.value.trim().toLowerCase();render();});
+  render();
+})();
+</script>
+</body>
+</html>

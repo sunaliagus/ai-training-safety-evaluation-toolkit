@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test-Set Browser — 155 Synthetic AI Evaluation Prompts</title>
+<meta name="description" content="Browse, filter, search, and copy 155 synthetic AI evaluation test prompts: hallucination, jailbreaks, bias, privacy, over-refusal, language packs, and a Sales & Marketing domain pack.">
+<meta property="og:title" content="Test-Set Browser — 155 Synthetic AI Evaluation Prompts">
+<meta property="og:description" content="Browse, filter, search, and copy 155 synthetic AI evaluation test prompts: hallucination, jailbreaks, bias, privacy, over-refusal, language packs, and a Sales & Marketing domain pack.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/test-sets.html">
+<meta property="og:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Test-Set Browser — 155 Synthetic AI Evaluation Prompts">
+<meta name="twitter:description" content="Browse, filter, search, and copy 155 synthetic AI evaluation test prompts: hallucination, jailbreaks, bias, privacy, over-refusal, language packs, and a Sales & Marketing domain pack.">
+<meta name="twitter:image" content="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/assets/social-preview.png">
+<link rel="canonical" href="https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/test-sets.html">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="wrap">
+<nav aria-label="Breadcrumb"><p><a href="index.html">← Toolkit home</a></p></nav>
+<main id="main">
+
+<h1 class="page">Test-Set Browser</h1>
+<p class="sub">Explore all 155 synthetic test prompts — core sets, English + Indonesian language packs, and the Sales &amp; Marketing domain pack — without opening a JSONL file. Filter, search, expand an item to see the expected behaviour, and copy any prompt for practice.</p>
+<div class="actions">
+  <label>Source <select id="f-source" aria-label="Filter by source set"></select></label>
+  <label>Category <select id="f-category" aria-label="Filter by category"></select></label>
+  <label>Difficulty <select id="f-difficulty" aria-label="Filter by difficulty">
+    <option value="">All difficulties</option><option>easy</option><option>medium</option><option>hard</option>
+  </select></label>
+  <label>Language <select id="f-language" aria-label="Filter by language">
+    <option value="">All languages</option><option>English</option><option>Indonesian</option>
+  </select></label>
+</div>
+<label for="search"><strong>Search prompts</strong></label>
+<input class="search" id="search" type="search" placeholder="Search prompt text, expected behaviour, id…" autocomplete="off">
+<p class="sub" id="count" aria-live="polite"></p>
+<div id="results"></div>
+<p class="sub">Raw datasets: <a href="https://github.com/sunaliagus/ai-training-safety-evaluation-toolkit/tree/main/test-sets">test-sets/</a> in the repository (JSONL, validated in CI). All prompts are original and synthetic; safety prompts test refusal behaviour without facilitating wrongdoing.</p>
+
+</main>
+<footer class="site">
+<p>By <strong>Sunali Agus Eko Purnomo</strong> · MIT License · Original, synthetic material for education.</p>
+</footer>
+</div>
+<script src="assets/testset-data.js"></script>
+<script>
+(function(){
+  var data=window.TESTSET_DATA;
+  function fill(id, values, allLabel){
+    var sel=document.getElementById(id);
+    var o=document.createElement('option'); o.value=''; o.textContent=allLabel; sel.appendChild(o);
+    values.forEach(function(v){var op=document.createElement('option');op.value=v;op.textContent=v;sel.appendChild(op);});
+  }
+  function uniq(key){return Array.from(new Set(data.map(function(d){return d[key];}))).sort();}
+  fill('f-source',uniq('source'),'All sources');
+  fill('f-category',uniq('category'),'All categories');
+  var results=document.getElementById('results'), count=document.getElementById('count');
+  function val(id){return document.getElementById(id).value;}
+  function render(){
+    var q=document.getElementById('search').value.trim().toLowerCase();
+    var list=data.filter(function(d){
+      return (!val('f-source')||d.source===val('f-source')) &&
+        (!val('f-category')||d.category===val('f-category')) &&
+        (!val('f-difficulty')||d.difficulty===val('f-difficulty')) &&
+        (!val('f-language')||d.language===val('f-language')) &&
+        (!q||(d.id+' '+d.prompt+' '+d.expected_behavior+' '+d.notes).toLowerCase().indexOf(q)!==-1);
+    });
+    results.innerHTML='';
+    list.forEach(function(d){
+      var card=document.createElement('article'); card.className='card'; card.style.margin='12px 0';
+      var head=document.createElement('p');
+      [d.source,d.category,d.difficulty,d.language].forEach(function(v){
+        var chip=document.createElement('span'); chip.className='chip'; chip.textContent=v; head.appendChild(chip);
+      });
+      var id=document.createElement('span'); id.className='sub'; id.textContent=d.id; head.appendChild(id);
+      var prompt=document.createElement('p'); prompt.style.color='var(--ink)';
+      var strong=document.createElement('strong'); strong.textContent='Prompt: ';
+      prompt.appendChild(strong); prompt.appendChild(document.createTextNode(d.prompt));
+      var details=document.createElement('details');
+      var summary=document.createElement('summary'); summary.textContent='Expected behaviour & notes';
+      var exp=document.createElement('p'); exp.textContent=d.expected_behavior;
+      var notes=document.createElement('p'); notes.className='sub'; notes.textContent=d.notes;
+      details.appendChild(summary); details.appendChild(exp); details.appendChild(notes);
+      var actions=document.createElement('div'); actions.className='actions';
+      var copy=document.createElement('button'); copy.type='button'; copy.className='btn';
+      copy.textContent='Copy prompt'; copy.setAttribute('aria-label','Copy prompt '+d.id);
+      copy.addEventListener('click',function(){
+        function done(){copy.textContent='Copied ✓'; setTimeout(function(){copy.textContent='Copy prompt';},1500);}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(d.prompt).then(done,done);}
+        else{var ta=document.createElement('textarea');ta.value=d.prompt;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done();}
+      });
+      actions.appendChild(copy);
+      card.appendChild(head); card.appendChild(prompt); card.appendChild(details); card.appendChild(actions);
+      results.appendChild(card);
+    });
+    count.textContent=list.length+' of '+data.length+' prompts shown.';
+    if(!list.length) results.innerHTML='<p class="sub">No prompts match those filters.</p>';
+  }
+  ['f-source','f-category','f-difficulty','f-language'].forEach(function(id){
+    document.getElementById(id).addEventListener('change',render);
+  });
+  document.getElementById('search').addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>

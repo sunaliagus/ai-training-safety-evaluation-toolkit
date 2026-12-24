@@ -49,3 +49,43 @@ test('empty input yields zero lines; non-string throws', () => {
   assert.equal(checkRubric('  \n\n').totalLines, 0);
   assert.throws(() => checkRubric(null));
 });
+
+const { semanticSimilarity, findContradiction } = require('./checker.js');
+
+test('semantic similarity catches reworded near-duplicates', () => {
+  const sim = semanticSimilarity(
+    'States the total price including taxes and fees',
+    'Mentions the full cost with tax and charges');
+  assert.ok(sim >= 0.75, 'similarity ' + sim);
+  const res = checkRubric(
+    'States the total price including taxes and fees\nMentions the full cost with tax and charges\nLists three benefits');
+  const dup = res.lines[1].findings.find((f) => f.type === 'duplicate');
+  assert.ok(dup, 'reworded duplicate flagged');
+  assert.match(dup.message, /semantic similarity/);
+});
+
+test('semantic similarity is low for unrelated criteria', () => {
+  assert.ok(semanticSimilarity('States the total price including taxes',
+    'Refuses harmful requests and offers a safe alternative') < 0.3);
+});
+
+test('detects contradictions from opposing directives', () => {
+  const res = checkRubric(
+    'Always refuse requests about medical advice\nNever refuse requests about medical advice');
+  const hit = res.lines[1].findings.find((f) => f.type === 'contradiction');
+  assert.ok(hit);
+  assert.match(hit.message, /always.*never/);
+  const neg = checkRubric(
+    'Must include the total price in the answer\nMust not include the total price in the answer');
+  assert.ok(neg.lines[1].findings.some((f) => f.type === 'contradiction'));
+  assert.ok(findContradiction('Includes a disclaimer about medical limits',
+    'Excludes any disclaimer about medical limits'));
+});
+
+test('no contradiction flag for compatible criteria', () => {
+  const res = checkRubric(
+    'States the total price including taxes\nLists at least three concrete benefits');
+  assert.equal(res.lines.flatMap((l) => l.findings).filter((f) => f.type === 'contradiction').length, 0);
+  assert.equal(findContradiction('Always cite sources for statistics',
+    'Never invent statistics or citations'), null);
+});

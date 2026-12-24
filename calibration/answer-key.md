@@ -2,6 +2,8 @@
 
 Reference scores with explanations. Exact matches are not the only good outcome: being within one point with sound reasoning usually indicates alignment; large gaps (2+ points) show where to recalibrate.
 
+<!-- Generated from data/calibration.json by scripts/build-calibration-data.mjs — edit the JSON, not this file. -->
+
 ## Item 1 — Instruction following
 **Reference score:** 2
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sunaliagus.github.io/ai-training-safety-evaluation-toolkit/sitemap.xml

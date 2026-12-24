@@ -1,6 +1,9 @@
 # Roadmap
 
-## v0.2.0 (current)
+## v0.3.0 (current)
+Interactive glossary (search + category filters, single-source JSON), Test-Set Browser for all 155 prompts, interactive Calibration Quiz with alignment summary, SEO/social preview + sitemap, accessibility & dark mode across all pages, domain-pack contribution guide + template, configurable scorer cap/partial credit with schema validation, and semantic-similarity + contradiction checks in the Rubric Quality Checker.
+
+## v0.2.0
 Beginner onboarding (GETTING-STARTED step-by-step guide + FAQ), Interactive Rubric Scorer, Rubric Quality Checker, dataset validator/converter CLI, and the first domain pack (Sales & Marketing).
 
 ## v0.1.0

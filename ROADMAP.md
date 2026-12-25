@@ -29,3 +29,11 @@ Original/synthetic material only; no employer or platform content ever; publicat
 ## Update — 2026-12-25 (v0.5.0)
 - Shipped: AI Interview Hack guide (Mercor, micro1, Begun, general), FAQ + Practice Lab demo on landing page, CV & cover letter templates, README translations (ID, MS, ZH, HI, AR, ES, PT, FR, JA, KO).
 - Next: Biology & Life Science domain pack; Spanish/Mandarin/Hindi language packs; AI Interview Hack Indonesian edition; multimodal (image/audio) evaluation practice; community contributions guide.
+
+## Big plans — 2026-12-25
+- **v0.6 Domain depth:** Biology & Life Science pack (maintainer's field), Customer Service pack, Education pack.
+- **v0.7 Multimodal practice:** synthetic image/audio/video evaluation items — score image captions, audio transcripts, and video summaries against rubrics, with media descriptions so everything stays offline and publication-safe.
+- **v0.8 Agent evaluation:** scored tool-use trajectories (synthetic), step-level annotation, failure taxonomy for agents.
+- **v0.9 Language depth:** full language packs (not just READMEs) for Spanish, Mandarin, Hindi; AI Interview Hack Indonesian edition.
+- **v1.0 Community edition:** contributor leaderboard, printable PDF cheat-sheet pack, worked QA audit example, weighted kappa + CSV export, larger calibration banks.
+- **Distribution:** pin repos, LinkedIn/X launch posts per release, directory submissions, conference/community talks.

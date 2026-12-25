@@ -60,3 +60,6 @@ All notable changes to this project are documented here. Format follows Keep a C
 - 45-term glossary and 3 cheat sheets.
 - 20-item calibration practice set with answer key.
 - GitHub Pages landing page, CI (JSONL validation + calculator tests), issue/PR templates.
+
+## 0.5.0 — 2026-12-25
+- AI Interview Hack, FAQ, Practice Lab demo GIF, CV/cover letter templates, 10 README translations.

@@ -25,3 +25,7 @@ Core rubrics, synthetic test sets, agreement calculator, guidelines, templates, 
 
 ## Principles
 Original/synthetic material only; no employer or platform content ever; publication-safe safety examples; every dataset validated in CI; tools run offline with no uploads and no API keys.
+
+## Update — 2026-12-25 (v0.5.0)
+- Shipped: AI Interview Hack guide (Mercor, micro1, Begun, general), FAQ + Practice Lab demo on landing page, CV & cover letter templates, README translations (ID, MS, ZH, HI, AR, ES, PT, FR, JA, KO).
+- Next: Biology & Life Science domain pack; Spanish/Mandarin/Hindi language packs; AI Interview Hack Indonesian edition; multimodal (image/audio) evaluation practice; community contributions guide.

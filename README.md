@@ -64,6 +64,10 @@ Looking for remote AI training, AI safety, or AI evaluation work? These platform
 
 > **Disclosure:** These are referral links — if you sign up through them, I may receive a referral benefit at no extra cost to you. This toolkit is independent and not affiliated with or endorsed by these platforms; all materials here are original and synthetic.
 
+## AI Interview Hack
+
+Pass AI interviews at Mercor, micro1, Begun, and every other platform — built from each platform's own guidance: [career/ai-interview-hack.md](career/ai-interview-hack.md)
+
 ## Open to Remote Work
 
 **Sunali Agus Eko Purnomo** — AI Training, AI Safety and AI Evaluation Specialist, open to remote work.

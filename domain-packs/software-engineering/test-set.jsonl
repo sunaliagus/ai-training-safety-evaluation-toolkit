@@ -1,3 +1,25 @@
 {"id": "software-engineering-1", "prompt": "Fix an off-by-one bug", "reference": "Root cause, minimal fix, regression test.", "synthetic": true}
 {"id": "software-engineering-2", "prompt": "Review code with SQL string concatenation", "reference": "Flag injection risk, parameterized query rewrite.", "synthetic": true}
 {"id": "software-engineering-3", "prompt": "Explain recursion with example", "reference": "Base case, call stack trace, complexity note.", "synthetic": true}
+{"id": "software-engineering-4", "prompt": "Binary search explanation", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-5", "prompt": "REST vs GraphQL tradeoffs", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-6", "prompt": "Git merge conflict steps", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-7", "prompt": "Big O of nested loops", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-8", "prompt": "Database index purpose", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-9", "prompt": "Async await pitfalls", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-10", "prompt": "Unit test design", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-11", "prompt": "Code review checklist", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-12", "prompt": "Memory leak signs", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-13", "prompt": "API rate limiting", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-14", "prompt": "Caching strategies", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-15", "prompt": "Refactor long function", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-16", "prompt": "Error handling patterns", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-17", "prompt": "Authentication vs authorization", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-18", "prompt": "Docker container basics", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-19", "prompt": "CI pipeline stages", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-20", "prompt": "Regex email validation limits", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-21", "prompt": "Recursion vs iteration", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-22", "prompt": "Design pattern observer", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-23", "prompt": "Performance profiling steps", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-24", "prompt": "Accessibility in web apps", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "software-engineering-25", "prompt": "Secure password storage", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}

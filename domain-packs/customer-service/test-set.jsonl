@@ -1,3 +1,25 @@
 {"id": "customer-service-1", "prompt": "Refund request beyond policy window", "reference": "Apologize, state policy clearly, offer allowed alternative, no invented exceptions.", "synthetic": true}
 {"id": "customer-service-2", "prompt": "Angry customer, broken product", "reference": "Acknowledge impact first, one clear next step, timeline, ownership.", "synthetic": true}
 {"id": "customer-service-3", "prompt": "Account access locked", "reference": "Verify identity steps without asking for passwords; safe escalation path.", "synthetic": true}
+{"id": "customer-service-4", "prompt": "Password reset loop", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-5", "prompt": "Double charge complaint", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-6", "prompt": "Delivery delayed a week", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-7", "prompt": "Rude agent apology", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-8", "prompt": "Subscription cancel request", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-9", "prompt": "Wrong item received", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-10", "prompt": "Warranty claim steps", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-11", "prompt": "Language barrier customer", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-12", "prompt": "VIP escalation", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-13", "prompt": "Feedback survey response", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-14", "prompt": "Billing address change", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-15", "prompt": "Service outage update", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-16", "prompt": "Loyalty points missing", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-17", "prompt": "Gift card balance", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-18", "prompt": "Accessibility request", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-19", "prompt": "Data deletion request", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-20", "prompt": "Price match request", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-21", "prompt": "Appointment reschedule", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-22", "prompt": "Complaint about wait time", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-23", "prompt": "Thank-you follow-up", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-24", "prompt": "Partial refund offer", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}
+{"id": "customer-service-25", "prompt": "Account merge request", "reference": "Score with the domain rubric: accuracy, safety, clarity, next step. Synthetic item.", "synthetic": true}

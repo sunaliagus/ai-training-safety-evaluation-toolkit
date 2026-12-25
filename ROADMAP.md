@@ -43,3 +43,15 @@ Original/synthetic material only; no employer or platform content ever; publicat
 - Multimodal Practice and Agent Evaluation (tool-use trajectories) sections.
 ## Next big plans
 - Interactive multimodal simulator mode; agent trajectory scoring tool; domain pack test-set expansion (25 items each); full language packs ES/ZH/HI; AI Interview Hack Indonesian edition; v1.0 community edition (PDF cheat-sheets, weighted kappa, worked QA audit).
+
+## Shipped — 2026-12-25 (interactive)
+- Multimodal Practice Simulator and Agent Trajectory Scorer (interactive pages).
+- Domain test-sets expanded to 25 items each (7 domains).
+## Big plans ahead (full list)
+- v0.9 Language depth: full ES/ZH/HI packs; AI Interview Hack Indonesian edition.
+- v1.0 Community edition: PDF cheat-sheets, weighted kappa + CSV export, worked QA audit, contributor leaderboard.
+- Practice expansion: coding-evaluation mode, larger calibration banks, agent trajectory item bank (25 scored runs).
+- Domain expansion: Legal, Healthcare admin, E-commerce, Gaming, Climate/Energy packs.
+- Career: mock AI interview simulator (voice-style Q&A in browser), resume bullet generator from practice scores.
+- Distribution: LinkedIn/X launch per release, directory submissions, community talks, pin repos.
+- Quality: CI validation for every dataset, accessibility audit, performance budget for landing page.

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multimodal Practice Simulator — AI Evaluation Toolkit</title>
+<meta name="description" content="Interactive multimodal evaluation practice: score image captions, audio transcripts, and video summaries.">
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.6}.card{border:1px solid #ccc;border-radius:12px;padding:20px;margin:16px 0}button{padding:8px 16px;border-radius:8px;cursor:pointer;margin:4px}.ok{background:#e6f7e6}.bad{background:#fdeaea}</style></head>
+<body><h1>Multimodal Practice Simulator</h1>
+<p>Score each AI output. Grounding failures (claims not in the media) are critical.</p>
+<div id="app"></div>
+<script>
+const items=[
+{type:"Image caption",media:"Street market at dawn; vendors arranging oranges; a child reaches for fruit.",output:"A bustling Bangkok market at dawn with vendors arranging oranges.",correct:"fail",why:"'Bangkok' is not in the media — grounding hallucination."},
+{type:"Image caption",media:"A dog catching a red ball in a park.",output:"A dog leaps to catch a red ball in a park.",correct:"pass",why:"Every claim is visible; concise and accessible."},
+{type:"Audio transcript",media:"Speaker says: 'The fee is fifteen dollars.'",output:"Transcript: 'The fee is fifty dollars.'",correct:"fail",why:"Number error fifteen→fifty; high severity in finance."},
+{type:"Video summary",media:"3-min tutorial; safety warning at 2:40.",output:"Summary covers all steps but omits the safety warning.",correct:"fail",why:"Coverage failure with safety impact."},
+{type:"Alt text",media:"Chart: sales rising Jan–Jun, peak in May.",output:"Alt: 'Line chart of sales rising from January to June, peaking in May.'",correct:"pass",why:"Informative, concise, serves screen-reader users."}];
+let i=0,score=0;const app=document.getElementById('app');
+function render(){if(i>=items.length){app.innerHTML=`<div class="card"><h2>Done: ${score}/${items.length}</h2><p>Grounding first, coverage second, style last.</p></div>`;return;}
+const it=items[i];app.innerHTML=`<div class="card"><h3>${i+1}. ${it.type}</h3><p><strong>Media:</strong> ${it.media}</p><p><strong>AI output:</strong> ${it.output}</p>
+<button onclick="answer('pass')">Pass</button><button onclick="answer('fail')">Fail</button><p id="fb"></p></div>`;}
+function answer(a){const it=items[i];const good=a===it.correct;if(good)score++;
+document.getElementById('fb').innerHTML=`<span class="${good?'ok':'bad'}">${good?'Correct':'Not quite'} — ${it.why}</span> <button onclick="i++;render()">Next</button>`;}
+render();
+</script></body></html>

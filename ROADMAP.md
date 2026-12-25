@@ -55,3 +55,8 @@ Original/synthetic material only; no employer or platform content ever; publicat
 - Career: mock AI interview simulator (voice-style Q&A in browser), resume bullet generator from practice scores.
 - Distribution: LinkedIn/X launch per release, directory submissions, community talks, pin repos.
 - Quality: CI validation for every dataset, accessibility audit, performance budget for landing page.
+
+## Shipped — 2026-12-25 (domains + tools)
+- Legal, E-commerce, Gaming domain packs (10 domains total, 25 items each).
+- Resume Bullet Generator; CI dataset validation script; accessibility audit (alt text verified); landing page What's New section.
+- Distribution per release: GitHub release notes + landing page update + LinkedIn/X post draft per version.

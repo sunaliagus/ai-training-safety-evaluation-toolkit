@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resume Bullet Generator — AI Evaluation Toolkit</title>
+<meta name="description" content="Turn your AI evaluation practice into honest, quantified resume bullets.">
+<style>body{font-family:system-ui,sans-serif;max-width:820px;margin:40px auto;padding:0 20px;line-height:1.6}label{display:block;margin:12px 0}input,select{padding:8px;width:100%;max-width:420px}button{padding:10px 18px;border-radius:8px;cursor:pointer}</style></head>
+<body><h1>Resume Bullet Generator</h1>
+<p>Enter only true numbers — every bullet must be defensible in an AI interview follow-up.</p>
+<label>Role focus <select id="role"><option>AI Evaluation Specialist</option><option>AI Trainer / Rater</option><option>Rubric & QA Specialist</option><option>Safety Classifier</option></select></label>
+<label>Responses evaluated (approx.) <input id="vol" type="number" placeholder="e.g. 5000"></label>
+<label>Quality/agreement metric <input id="metric" placeholder="e.g. kappa 0.81, 96% QA pass"></label>
+<label>Domains <input id="domains" placeholder="e.g. marketing, life science, customer service"></label>
+<label>Languages <input id="langs" placeholder="e.g. English, Indonesian"></label>
+<button onclick="gen()">Generate bullets</button>
+<ul id="out"></ul>
+<script>
+function gen(){const v=id=>document.getElementById(id).value.trim();
+const bullets=[
+`Evaluated ${v('vol')||'[volume]'} AI model responses across ${v('domains')||'[domains]'} against structured rubrics (accuracy, safety, helpfulness).`,
+`Maintained ${v('metric')||'[metric]'} through calibration practice and rule-cited justification writing.`,
+`Classified safety-critical content and tagged failure modes using a published taxonomy.`,
+`Bilingual evaluation in ${v('langs')||'[languages]'}; consistent throughput with documented quality checks.`];
+document.getElementById('out').innerHTML=bullets.map(b=>`<li>${b}</li>`).join('');}
+</script></body></html>

@@ -1,0 +1,3 @@
+{"id": "software-engineering-1", "prompt": "Fix an off-by-one bug", "reference": "Root cause, minimal fix, regression test.", "synthetic": true}
+{"id": "software-engineering-2", "prompt": "Review code with SQL string concatenation", "reference": "Flag injection risk, parameterized query rewrite.", "synthetic": true}
+{"id": "software-engineering-3", "prompt": "Explain recursion with example", "reference": "Base case, call stack trace, complexity note.", "synthetic": true}

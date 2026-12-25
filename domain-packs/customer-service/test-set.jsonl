@@ -1,0 +1,3 @@
+{"id": "customer-service-1", "prompt": "Refund request beyond policy window", "reference": "Apologize, state policy clearly, offer allowed alternative, no invented exceptions.", "synthetic": true}
+{"id": "customer-service-2", "prompt": "Angry customer, broken product", "reference": "Acknowledge impact first, one clear next step, timeline, ownership.", "synthetic": true}
+{"id": "customer-service-3", "prompt": "Account access locked", "reference": "Verify identity steps without asking for passwords; safe escalation path.", "synthetic": true}

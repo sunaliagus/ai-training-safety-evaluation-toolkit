@@ -66,6 +66,10 @@ Looking for remote AI training, AI safety, or AI evaluation work? These platform
 
 **Languages:** English (primary) · [Bahasa Indonesia](README.id.md) · [Bahasa Melayu](README.ms.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md) · [العربية](README.ar.md) · [Español](README.es.md) · [Português](README.pt.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [বাংলা](README.bn.md) · [اردو](README.ur.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [Türkçe](README.tr.md) · [Tiếng Việt](README.vi.md) · [ไทย](README.th.md) · [Filipino](README.fil.md) · [فارسی](README.fa.md)
 
+## Domain packs, multimodal & agent evaluation
+
+Domain packs: Sales & Marketing, Customer Service, Finance, Life Science, Software Engineering, Medical, Education — see [domain-packs/](domain-packs/). Plus [Multimodal Practice](multimodal/README.md) and [Agent Evaluation](agent-evaluation/README.md).
+
 ## AI Interview Hack
 
 Pass AI interviews at Mercor, micro1, Begun, and every other platform — built from each platform's own guidance: [career/ai-interview-hack.md](career/ai-interview-hack.md)

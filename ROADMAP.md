@@ -37,3 +37,9 @@ Original/synthetic material only; no employer or platform content ever; publicat
 - **v0.9 Language depth:** full language packs (not just READMEs) for Spanish, Mandarin, Hindi; AI Interview Hack Indonesian edition.
 - **v1.0 Community edition:** contributor leaderboard, printable PDF cheat-sheet pack, worked QA audit example, weighted kappa + CSV export, larger calibration banks.
 - **Distribution:** pin repos, LinkedIn/X launch posts per release, directory submissions, conference/community talks.
+
+## Shipped early — 2026-12-25
+- Domain packs: Customer Service, Finance, Life Science, Software Engineering, Medical, Education (joining Sales & Marketing).
+- Multimodal Practice and Agent Evaluation (tool-use trajectories) sections.
+## Next big plans
+- Interactive multimodal simulator mode; agent trajectory scoring tool; domain pack test-set expansion (25 items each); full language packs ES/ZH/HI; AI Interview Hack Indonesian edition; v1.0 community edition (PDF cheat-sheets, weighted kappa, worked QA audit).
